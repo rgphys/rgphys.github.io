@@ -103,7 +103,14 @@ a:hover { text-decoration-thickness: 3px; color: var(--ink); }
 .tank canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: crosshair; }
 .tank::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(13,20,32,.88) 0%, rgba(13,20,32,.55) 30%, transparent 55%); }
 .tank > .wrap { position: relative; z-index: 1; width: 100%; pointer-events: none; }
-.tank a, .tank button { pointer-events: auto; }
+.tank a, .tank button, .tank p, .tank li, .tank h1 span { pointer-events: auto; }
+.hero-name { margin: 0; font-weight: 400; color: #eef2f6; }
+.hero-name span { position: absolute; white-space: nowrap; }
+.hero-name .n2 { font-style: italic; }
+.js .hero-name span { visibility: hidden; }
+html:not(.js) .hero-name span { position: static; display: block; font-size: clamp(4rem, 13.5vw, 10.5rem); line-height: .95; }
+html:not(.js) .hero-name .n2 { padding-left: .55em; }
+.tank ::selection { background: var(--warm); color: #0d1420; }
 .top {
   display: flex; justify-content: space-between; align-items: baseline;
   flex-wrap: wrap; gap: .5rem 2rem;
@@ -114,7 +121,7 @@ a:hover { text-decoration-thickness: 3px; color: var(--ink); }
 .top ul { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; list-style: none; margin: 0; padding: 0; }
 .top ul a { color: #b9c4cf; text-decoration: none; }
 .top ul a:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--warm); }
-.name-space { height: var(--name-h, 22rem); }
+.name-space { position: relative; height: var(--name-h, 22rem); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .hero-foot { margin-top: auto; padding-bottom: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem 3rem; }
 .lede {
@@ -126,10 +133,10 @@ a:hover { text-decoration-thickness: 3px; color: var(--ink); }
 }
 .hero-links { font-family: var(--sans); font-size: 1rem; display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin: 0; padding: 0; list-style: none; }
 .tank .hero-links a { color: #fff; text-decoration-color: var(--warm); }
-.tank-note { font-family: var(--sans); font-size: .875rem; color: #9fb0c0; max-width: 19rem; text-align: right; margin: 0; }
+.tank-note { font-family: var(--sans); font-size: .875rem; margin: 0; }
 .tank-note button {
   font: inherit; color: #eef2f6; background: rgba(13,20,32,.55);
-  border: 1px solid #3a4a5c; border-radius: 999px; padding: .3rem .9rem; margin-top: .6rem; cursor: pointer;
+  border: 1px solid #3a4a5c; border-radius: 999px; padding: .3rem .9rem; cursor: pointer;
 }
 .tank-note button:hover { border-color: var(--warm); }
 .tank :focus-visible { outline-color: var(--warm); }
@@ -255,7 +262,6 @@ footer { padding-top: 6rem; padding-bottom: 2.5rem; font-family: var(--sans); fo
   .when em { display: inline; margin-left: .5rem; }
   .two { grid-template-columns: 1fr; }
   .refs > li { padding-left: 2.25rem; }
-  .tank-note { text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -279,17 +285,17 @@ footer { padding-top: 6rem; padding-bottom: 2.5rem; font-family: var(--sans); fo
       </ul>
     </nav>
   </header>
-  <div class="wrap name-space" id="name-space"><h1 class="sr">Rishabh Garg</h1></div>
+  <div class="wrap name-space" id="name-space"><h1 class="hero-name" id="hero-name"><span class="n1">Rishabh</span> <span class="n2">Garg</span></h1></div>
   <div class="wrap hero-foot">
     <div>
-      <p class="lede">I study physics and applied &amp; computational mathematics at Caltech. I like fast numerical code, simulations you can poke at, and the occasional piece of hardware.</p>
+      <p class="lede">Undergraduate in physics and applied and computational mathematics at the California Institute of Technology, with research experience in computational astrophysics and network analysis.</p>
       <ul class="hero-links">
-        <li><a href="#research">See my work</a></li>
-        <li><a href="#publications">Read the papers</a></li>
-        <li><a href="mailto:rgarg@rishabhgarg.dev">Email me</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
-    <p class="tank-note">Move, click or tap to make waves. The letters are walls: this is the 2D wave equation, solved live in your browser.<br><button type="button" id="tank-toggle" aria-pressed="true">Pause</button></p>
+    <p class="tank-note"><button type="button" id="tank-toggle" aria-label="Pause the background animation">Pause</button></p>
   </div>
 </div>
 
@@ -455,18 +461,17 @@ footer { padding-top: 6rem; padding-bottom: 2.5rem; font-family: var(--sans); fo
     <h2 id="otc-h">Off the clock</h2>
     <ul class="otc">
       <li class="w"><b>Formula&nbsp;1</b>Strategy calls and tyre degradation are just optimisation problems with better sound effects.</li>
-      <li class="c"><b>Padel</b>My current way to avoid a desk.</li>
-      <li class="w"><b>Science fiction</b>Ideally the kind where the physics mostly holds up.</li>
-      <li class="c"><b>Documentary and news video</b>I was show editor for my high school's news network, and I still make videos.</li>
-      <li class="w"><b>Hardware tinkering</b>A MIDI macro pad, audio tools, and a pixel-recolouring tool, all on <a href="https://github.com/rgphys?tab=repositories">GitHub</a>.</li>
-      <li class="c"><b>Competitions</b>Science Olympiad (2nd at state in Wind Power), National Science Bowl, speech and debate, and captaining a National Cyber League team into the top 1.5%.</li>
-      <li class="w"><b>Teaching</b>I started a free summer Python camp for elementary and middle schoolers, and tutor AP Physics and AP CS.</li>
+      <li class="c"><b>Science fiction</b>Ideally the kind where the physics mostly holds up.</li>
+      <li class="w"><b>Drone flying</b>I fly drones in my spare time.</li>
+      <li class="c"><b>Flute</b>I play the flute.</li>
+      <li class="w"><b>Running</b>I ran cross country and still run regularly.</li>
+      <li class="c"><b>Teaching</b>I started a free summer Python camp for elementary and middle schoolers, and tutor AP Physics and AP CS.</li>
     </ul>
   </section>
 
   <section class="wrap contact" id="contact" aria-labelledby="contact-h">
     <h2 id="contact-h">Contact</h2>
-    <p class="big">If you're working on exoplanets, scientific software, or anything that needs a fast model, I'd like to hear about it.</p>
+    <p class="big">If you're working on scientific software, or anything that needs a fast model, I'd like to hear about it.</p>
     <ul>
       <li><a href="mailto:rgarg@rishabhgarg.dev">rgarg@rishabhgarg.dev</a></li>
       <li><a href="https://github.com/rgphys">GitHub</a></li>
@@ -476,7 +481,7 @@ footer { padding-top: 6rem; padding-bottom: 2.5rem; font-family: var(--sans); fo
   </section>
 </main>
 
-<footer class="wrap">© 2026 Rishabh Garg. The ripple tank up top is a leapfrog finite-difference solver with absorbing edges, about 80 lines of JavaScript.</footer>
+<footer class="wrap">© 2026 Rishabh Garg</footer>
 
 <script>
 /* ── Ripple tank: the 2D wave equation on a grid, name letters as walls ───
@@ -492,9 +497,10 @@ footer { padding-top: 6rem; padding-bottom: 2.5rem; font-family: var(--sans); fo
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const BG = [13, 20, 32], WARM = [255, 154, 31], COOL = [61, 139, 255];
-  const C2 = 0.24, DAMP = 0.9976;
+  const C2 = 0.16, DAMP = 0.9982;
   let W, H, dpr, cols, rows, cell, u, up, wall, sponge, img, off, offCtx, layout;
-  let playing = !reduce, visible = true, raf = null, lastPoke = -1e9, lastDrop = 0, energyFrames = 0;
+  let playing = !reduce, visible = true, raf = null, lastPoke = -1e9, lastDrop = 0;
+  const nameEl = document.getElementById('hero-name');
 
   function nameLayout(w) {
     const content = Math.min(w, 1120);
@@ -512,12 +518,33 @@ footer { padding-top: 6rem; padding-bottom: 2.5rem; font-family: var(--sans); fo
     c.fillText('Garg', (L.left + L.indent) * k, L.l2 * k);
   }
 
+  // The visible name is real DOM text (selectable, searchable); the canvas
+  // only uses the same glyphs as a wall mask. Align the spans' baselines
+  // to the canvas baselines using the font's own ascent.
+  function placeName() {
+    const mc = document.createElement('canvas').getContext('2d');
+    const L = layout, hr = hero.getBoundingClientRect(), sr = space.getBoundingClientRect();
+    const spaceTop = sr.top - hr.top, left = sr.left - hr.left;
+    [['n1', '400', L.left, L.l1], ['n2', 'italic 400', L.left + L.indent, L.l2]].forEach(([cls, f, x, base]) => {
+      const el = nameEl.querySelector('.' + cls);
+      mc.font = `${f} ${L.size}px Spectral, Georgia, serif`;
+      const m = mc.measureText(el.textContent);
+      const asc = m.fontBoundingBoxAscent || L.size * 0.9, desc = m.fontBoundingBoxDescent || L.size * 0.25;
+      el.style.fontSize = L.size + 'px';
+      el.style.lineHeight = (asc + desc) + 'px';
+      el.style.left = (x - left) + 'px';
+      el.style.top = (base - asc - spaceTop) + 'px';
+      el.style.visibility = 'visible';
+    });
+  }
+
   function setup() {
     W = hero.clientWidth; H = hero.clientHeight;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     layout = nameLayout(W);
     space.style.setProperty('--name-h', (layout.top + layout.h - 70) + 'px');
+    placeName();
     H = hero.clientHeight; canvas.height = Math.round(H * dpr);
     cell = W < 760 ? 3 : 4;
     cols = Math.ceil(W / cell); rows = Math.ceil(H / cell);
@@ -565,9 +592,8 @@ footer { padding-top: 6rem; padding-bottom: 2.5rem; font-family: var(--sans); fo
 
   function render() {
     const d = img.data;
-    let e = 0;
     for (let i = 0; i < cols * rows; i++) {
-      let v = u[i]; e += v * v;
+      let v = u[i];
       v = Math.max(-1, Math.min(1, v * 1.5));
       const t = 0.95 * Math.abs(v) ** 0.9, C = v > 0 ? WARM : COOL, j = i * 4;
       d[j] = BG[0] + (C[0] - BG[0]) * t;
@@ -579,26 +605,21 @@ footer { padding-top: 6rem; padding-bottom: 2.5rem; font-family: var(--sans); fo
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.imageSmoothingEnabled = true;
     ctx.drawImage(off, 0, 0, cols * cell * dpr, rows * cell * dpr);
-    ctx.fillStyle = '#eef2f6';
-    drawName(ctx, dpr);
-    return e;
   }
 
   function frame(t) {
     raf = null;
-    const ambient = playing;
-    if (ambient && t - lastPoke > 2500 && t - lastDrop > 950) {
+    if (!playing || !visible || document.hidden) return;
+    if (t - lastPoke > 2500 && t - lastDrop > 1600) {
       lastDrop = t;
       drop(8 + Math.random() * (cols - 16), 8 + Math.random() * (rows - 16), 1.3 + 0.8 * Math.random());
     }
-    step(); step();
-    const e = render();
-    energyFrames = e > 0.5 ? 0 : energyFrames + 1;
-    // With ambient drops off (paused or reduced motion), keep running only
-    // while a visitor's splash is still moving.
-    if ((ambient || energyFrames < 30) && visible && !document.hidden) raf = requestAnimationFrame(frame);
+    step();
+    render();
+    raf = requestAnimationFrame(frame);
   }
-  function kick() { if (raf === null && visible && !document.hidden) raf = requestAnimationFrame(frame); }
+  // Paused means frozen: no stepping, no ambient drops, no pointer ripples.
+  function kick() { if (playing && raf === null && visible && !document.hidden) raf = requestAnimationFrame(frame); }
 
   function gridPos(e) {
     const r = canvas.getBoundingClientRect();
@@ -608,16 +629,19 @@ footer { padding-top: 6rem; padding-bottom: 2.5rem; font-family: var(--sans); fo
   hero.addEventListener('pointermove', e => {
     if (e.pointerType === 'touch') return;
     const now = performance.now(); if (now - lastMove < 40) return; lastMove = now;
-    const [x, y] = gridPos(e); lastPoke = now; drop(x, y, 0.22, 1.4); energyFrames = 0; kick();
+    if (!playing) return;
+    const [x, y] = gridPos(e); lastPoke = now; drop(x, y, 0.22, 1.4);
   });
   hero.addEventListener('pointerdown', e => {
-    if (e.target.closest('a, button')) return;
-    const [x, y] = gridPos(e); lastPoke = performance.now(); drop(x, y, 2.4, 1.9); energyFrames = 0; kick();
+    if (e.target !== canvas || !playing) return;
+    const [x, y] = gridPos(e); lastPoke = performance.now(); drop(x, y, 2.4, 1.9);
   });
 
   function setPlaying(v) {
     playing = v; toggle.textContent = v ? 'Pause' : 'Play';
-    toggle.setAttribute('aria-pressed', String(v)); kick();
+    toggle.setAttribute('aria-label', (v ? 'Pause' : 'Play') + ' the background animation');
+    if (!v && raf !== null) { cancelAnimationFrame(raf); raf = null; }
+    kick();
   }
   toggle.addEventListener('click', () => setPlaying(!playing));
 
