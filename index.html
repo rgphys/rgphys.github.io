@@ -1,1307 +1,453 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rishabh Garg | Physics Researcher &amp; Developer</title>
-    <meta name="description" content="Rishabh Garg — physics, mathematics and computation at Caltech. Published in Monthly Notices of the Royal Astronomical Society; CERN Beamline for Schools shortlisted winner; reviewer for the Journal of Open Source Software.">
-    <meta name="author" content="Rishabh Garg">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://rishabhgarg.dev">
-    <meta property="og:title" content="Rishabh Garg | Physics Researcher &amp; Developer">
-    <meta property="og:description" content="Physics, mathematics and computation at Caltech. Published in Monthly Notices of the Royal Astronomical Society.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://rishabhgarg.dev">
-    <meta property="og:image" content="https://rishabhgarg.dev/static/og-card.jpg">
-    <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Rishabh Garg, physics researcher and developer">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Rishabh Garg | Physics Researcher &amp; Developer">
-    <meta name="twitter:description" content="Physics, mathematics and computation at Caltech. Published in Monthly Notices of the Royal Astronomical Society.">
-    <meta name="twitter:image" content="https://rishabhgarg.dev/static/og-card.jpg">
-    <meta name="twitter:image:alt" content="Rishabh Garg, physics researcher and developer">
-    <meta name="theme-color" content="#050810">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23050810'/><circle cx='50' cy='50' r='10' fill='%23ffb454'/><circle cx='50' cy='50' r='28' fill='none' stroke='%23ffb454' stroke-width='3' stroke-dasharray='44 132' transform='rotate(-45 50 50)'/></svg>">
-    <!-- Runs before first paint: gates the scroll-reveal start state so a
-         JS failure degrades to plain visible content rather than a blank page. -->
-    <script>document.documentElement.classList.add('js');</script>
-    <style>
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rishabh Garg — physics and computation at Caltech</title>
+<meta name="description" content="Rishabh Garg is a physics student at Caltech who builds computational tools to look for volcanic moons around exoplanets. Published in MNRAS and IEEE URTC; reviewer for the Journal of Open Source Software.">
+<meta name="author" content="Rishabh Garg">
+<link rel="canonical" href="https://rishabhgarg.dev/">
+<meta property="og:title" content="Rishabh Garg — physics and computation at Caltech">
+<meta property="og:description" content="Computational tools for finding volcanic moons around exoplanets. Physics at Caltech.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rishabhgarg.dev/">
+<meta property="og:image" content="https://rishabhgarg.dev/static/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Portrait of Rishabh Garg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rishabh Garg — physics and computation at Caltech">
+<meta name="twitter:description" content="Computational tools for finding volcanic moons around exoplanets. Physics at Caltech.">
+<meta name="twitter:image" content="https://rishabhgarg.dev/static/og-card.jpg">
+<meta name="theme-color" content="#edf0f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1620" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23f2a900'/><circle cx='42' cy='54' r='15' fill='%2317202b'/><circle cx='68' cy='44' r='6' fill='%2317202b'/></svg>">
+<style>
+:root {
+  --paper: #edf0f2;
+  --panel: #e3e8eb;
+  --ink: #17202b;
+  --slate: #56616e;
+  --rule: #c8d0d7;
+  --sodium: #f2a900;
+  --sodium-deep: #b77c00;
+  --link: #1e4f8f;
+  --star-core: #ffe7a3;
+  --star-limb: #e88a1a;
+  --serif: 'Spectral', Georgia, 'Times New Roman', serif;
+  --sans: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
+  --measure: 38rem;
+  --wide: 70rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0f1620;
+    --panel: #16202c;
+    --ink: #e4e8ec;
+    --slate: #98a3af;
+    --rule: #2a3644;
+    --sodium: #f5b83d;
+    --sodium-deep: #f5b83d;
+    --link: #9cc3f5;
+    --star-core: #fff0c4;
+    --star-limb: #e0861c;
+  }
+}
 
-        :root {
-            /* Warm amber primary accent with cool plasma-cyan counterpoint —
-               a general physics palette rather than any single wavelength. */
-            --void: #050810;
-            --void-2: #0a0f1d;
-            --void-3: #121a2e;
-            --amber: #ffb454;
-            --amber-dim: rgba(255,180,84,0.55);
-            --plasma: #6ee3ff;
-            --hydrogen: #ff6e91;
-            --text: #cdd6e4;
-            --dim: #8a94a8;
-            --faint: #56607a;
-            --line: rgba(138,148,168,0.16);
-            --line-strong: rgba(255,180,84,0.35);
-            --display: 'Space Grotesk', system-ui, sans-serif;
-            --mono: 'IBM Plex Mono', 'Courier New', monospace;
-        }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  line-height: 1.62;
+  font-weight: 400;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--sodium); color: #17202b; }
 
-        html { scroll-behavior: smooth; }
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
+a {
+  color: var(--link);
+  text-decoration-line: underline;
+  text-decoration-color: var(--sodium);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+a:hover { text-decoration-thickness: 3px; color: var(--ink); }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
 
-        body {
-            font-family: var(--display);
-            background: var(--void);
-            color: var(--text);
-            overflow-x: hidden;
-            line-height: 1.65;
-        }
+.skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: .6rem 1rem; font-family: var(--sans); font-size: .9rem; z-index: 10; }
+.skip:focus { left: 1rem; top: 1rem; }
 
-        ::selection { background: var(--amber); color: var(--void); }
+.wrap { max-width: var(--wide); margin: 0 auto; padding-left: 2rem; padding-right: 2rem; }
 
-        a:focus-visible, button:focus-visible {
-            outline: 2px solid var(--amber);
-            outline-offset: 3px;
-        }
+/* ── top bar ─────────────────────────────────── */
+.top {
+  display: flex; justify-content: space-between; align-items: baseline;
+  flex-wrap: wrap; gap: .5rem 2rem;
+  padding-top: 1.75rem; padding-bottom: 1.75rem;
+  font-family: var(--sans); font-size: .9375rem;
+}
+.top .me { color: var(--ink); text-decoration: none; font-weight: 500; }
+.top ul { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; list-style: none; margin: 0; padding: 0; }
+.top ul a { color: var(--slate); text-decoration: none; }
+.top ul a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--sodium); }
 
-        /* Skip link — hidden until focused. Without it, keyboard users tab
-           through the fixed nav on every load before reaching content. */
-        .skip-link {
-            position: absolute;
-            left: -9999px;
-            top: 0;
-            z-index: 300;
-            font-family: var(--mono);
-            font-size: 0.72rem;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            text-decoration: none;
-            background: var(--amber);
-            color: var(--void);
-            padding: 0.9rem 1.6rem;
-        }
-        .skip-link:focus {
-            left: 1rem;
-            top: 1rem;
-        }
+/* ── hero ────────────────────────────────────── */
+.hero { padding-top: clamp(2rem, 7vw, 5.5rem); }
+.hero h1 {
+  font-weight: 300;
+  font-size: clamp(3.4rem, 10.5vw, 8.25rem);
+  line-height: .92;
+  letter-spacing: -0.025em;
+  margin: 0 0 2rem;
+  font-variant-numeric: lining-nums;
+}
+.hero h1 span { display: block; font-style: italic; padding-left: .55em; }
+.lede {
+  max-width: 30rem;
+  font-size: clamp(1.3rem, 2.2vw, 1.55rem);
+  line-height: 1.45;
+  font-weight: 300;
+  margin: 0 0 1.5rem;
+}
+.hero-links { font-family: var(--sans); font-size: 1rem; display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin: 0; padding: 0; list-style: none; }
 
-        /* ── Accent strip (top of page + dividers) ──────────────────────── */
-        .spectrum {
-            position: relative;
-            height: 6px;
-            background: linear-gradient(90deg,
-                var(--plasma) 0%, var(--amber) 55%, var(--hydrogen) 100%);
-            opacity: 0.7;
-        }
-        /* Full emission-spectrum variant — kept as a single nod to the
-           transmission-spectroscopy work. */
-        .spectrum--lines {
-            background: linear-gradient(90deg,
-                #3b1f8f 0%, #2741c9 14%, #1f8fd9 30%, #1fae8a 45%,
-                #b8c92a 58%, #ffb454 72%, #e8633a 86%, #8f1f2e 100%);
-            opacity: 0.85;
-        }
-        .spectrum--lines::after {
-            /* absorption lines */
-            content: '';
-            position: absolute;
-            inset: 0;
-            background:
-                linear-gradient(90deg,
-                    transparent 0 6.2%,  #050810 6.2% 6.5%,  transparent 6.5% 13%,
-                    #050810 13% 13.2%,   transparent 13.2% 24%, #050810 24% 24.5%,
-                    transparent 24.5% 31%, #050810 31% 31.2%, transparent 31.2% 43%,
-                    #050810 43% 43.4%,   transparent 43.4% 52%, #050810 52% 52.2%,
-                    transparent 52.2% 60%, #050810 60% 60.3%, transparent 60.3% 71.6%,
-                    #050810 71.6% 72.2%, transparent 72.2% 80%, #050810 80% 80.2%,
-                    transparent 80.2% 91%, #050810 91% 91.3%, transparent 91.3% 100%);
-        }
+/* ── figure 1: transit ───────────────────────── */
+.transit { margin: clamp(3rem, 7vw, 5rem) 0 0; }
+.transit-stage {
+  background: var(--panel);
+  border-radius: 6px;
+  padding: clamp(.75rem, 2vw, 1.5rem);
+}
+.transit svg { display: block; width: 100%; height: auto; overflow: visible; }
+.transit .axis { stroke: var(--rule); stroke-width: 1; }
+.transit .tick { fill: var(--slate); font-family: var(--sans); font-size: 13px; }
+.transit .curve { fill: none; stroke: var(--ink); stroke-width: 2.25; stroke-linejoin: round; }
+.transit .ref { fill: none; stroke: var(--slate); stroke-width: 1.25; stroke-dasharray: 5 5; opacity: .8; }
+.transit .body { fill: #17202b; }
+.transit .cursor { stroke: var(--sodium-deep); stroke-width: 1.5; }
+.transit .dot { fill: var(--sodium-deep); }
+.transit-controls {
+  display: flex; align-items: center; gap: 1rem;
+  margin-top: .75rem;
+  font-family: var(--sans); font-size: .9375rem; color: var(--slate);
+}
+.transit-controls button {
+  font: inherit; color: var(--ink);
+  background: transparent; border: 1px solid var(--rule); border-radius: 4px;
+  padding: .35rem .85rem; cursor: pointer; min-width: 5.5rem;
+}
+.transit-controls button:hover { border-color: var(--slate); }
+.transit-controls label { display: flex; align-items: center; gap: .75rem; flex: 1; }
+.transit-controls input[type=range] { flex: 1; accent-color: var(--sodium-deep); }
+figcaption {
+  font-size: 1rem; line-height: 1.55; color: var(--slate);
+  max-width: var(--measure); margin-top: 1rem;
+}
+figcaption b { color: var(--ink); font-weight: 500; }
 
-        .divider {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 3rem;
-            display: flex;
-            align-items: center;
-            gap: 1.25rem;
-        }
-        .divider .spectrum { flex: 1; height: 3px; opacity: 0.5; }
-        .divider-label {
-            font-family: var(--mono);
-            font-size: 0.8rem;
-            letter-spacing: 0.1em;
-            color: var(--faint);
-            white-space: nowrap;
-        }
+/* ── sections ────────────────────────────────── */
+section { padding-top: clamp(4.5rem, 10vw, 7.5rem); }
+h2 {
+  font-weight: 400; font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.1; letter-spacing: -0.015em;
+  margin: 0 0 2.25rem;
+}
+h3 { font-weight: 500; font-size: 1.375rem; line-height: 1.3; margin: 0 0 .6rem; }
+p { margin: 0 0 1.1em; }
 
-        /* ── NAV ────────────────────────────────────────────────────────── */
-        nav {
-            position: fixed;
-            top: 6px; left: 0; right: 0;
-            z-index: 100;
-            padding: 1.3rem 3rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: linear-gradient(to bottom, rgba(5,8,16,0.92), transparent);
-            backdrop-filter: blur(6px);
-        }
-        .nav-logo {
-            font-family: var(--mono);
-            font-size: 0.72rem;
-            color: var(--amber);
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-        }
-        .nav-logo::before {
-            content: '';
-            width: 8px; height: 8px;
-            border-radius: 50%;
-            background: var(--amber);
-            box-shadow: 0 0 10px var(--amber);
-        }
-        .nav-links { display: flex; gap: 2.4rem; list-style: none; }
-        .nav-links a {
-            font-family: var(--mono);
-            font-size: 0.68rem;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--dim);
-            text-decoration: none;
-            transition: color 0.25s ease;
-            position: relative;
-            padding: 0.4rem 0;
-        }
-        .nav-links a::before {
-            content: '/';
-            color: var(--faint);
-            margin-right: 0.45em;
-        }
-        .nav-links a:hover { color: var(--amber); }
+/* about */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2.5rem 5rem; align-items: start; }
+.about .prose { max-width: var(--measure); }
+.about .prose p:first-child { font-size: 1.3rem; line-height: 1.5; }
+.facts { margin: 0; font-family: var(--sans); font-size: .9375rem; line-height: 1.45; }
+.facts img { width: 100%; height: auto; border-radius: 6px; display: block; margin-bottom: 1.5rem; aspect-ratio: 1; object-fit: cover; }
+.facts dt { color: var(--slate); margin-top: 1rem; }
+.facts dd { margin: .1rem 0 0; }
 
-        /* ── HERO ───────────────────────────────────────────────────────── */
-        .hero {
-            min-height: 100vh;
-            min-height: 100dvh;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            overflow: hidden;
-        }
-        #fieldCanvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-        }
-        .hero-inner {
-            position: relative;
-            z-index: 2;
-            max-width: 1200px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 7rem 3rem 4rem;
-            pointer-events: none;
-        }
-        .hero-inner a, .hero-inner .hero-stats { pointer-events: auto; }
+/* research log */
+.entries { list-style: none; margin: 0; padding: 0; }
+.entry {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) 20rem;
+  gap: 1rem 3rem;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--rule);
+}
+.entry:last-child { border-bottom: 1px solid var(--rule); }
+.when { font-family: var(--sans); font-size: .9375rem; color: var(--slate); padding-top: .3rem; font-variant-numeric: lining-nums tabular-nums; }
+.when em { display: block; font-style: normal; color: var(--sodium-deep); }
+.entry .text { max-width: var(--measure); }
+.entry .text p { margin-bottom: .75em; }
+.where { font-family: var(--sans); font-size: .9375rem; color: var(--slate); margin-bottom: .6rem !important; }
+.entry figure { margin: 0; }
+.entry figure img, .entry figure svg {
+  display: block; width: 100%; height: auto;
+  border-radius: 4px; background: #fff;
+}
+.entry figure svg { background: var(--panel); }
+.entry figcaption { font-size: .875rem; margin-top: .5rem; }
+.spec path.line { fill: none; stroke: var(--ink); stroke-width: 1.75; }
+.spec .mark { stroke: var(--sodium-deep); stroke-width: 1; stroke-dasharray: 3 3; }
+.spec text { fill: var(--slate); font-family: var(--sans); font-size: 13px; }
 
-        .hero-eyebrow {
-            font-family: var(--mono);
-            font-size: 0.7rem;
-            letter-spacing: 0.28em;
-            text-transform: uppercase;
-            color: var(--amber);
-            margin-bottom: 1.6rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            opacity: 0;
-            animation: reveal 0.9s ease 0.25s both;
-        }
-        /* Real element rather than ::before content — generated content is
-           announced by some screen readers, and this is pure decoration. */
-        .hero-eyebrow .sigil {
-            color: var(--faint);
-            border: 1px solid var(--line);
-            padding: 0.2rem 0.6rem;
-            letter-spacing: 0.12em;
-        }
+/* publications */
+.refs { list-style: none; margin: 0; padding: 0; counter-reset: ref; max-width: 48rem; }
+.refs > li { counter-increment: ref; position: relative; padding-left: 3rem; margin-bottom: 2.5rem; }
+.refs > li::before {
+  content: '[' counter(ref) ']';
+  position: absolute; left: 0; top: .1rem;
+  font-family: var(--sans); font-size: .9375rem; color: var(--slate);
+  font-variant-numeric: lining-nums;
+}
+.refs .title { font-size: 1.3rem; line-height: 1.35; font-weight: 500; margin: 0 0 .4rem; }
+.refs .authors { margin: 0 0 .25rem; font-size: 1.0625rem; color: var(--slate); }
+.refs .authors b { color: var(--ink); font-weight: 500; }
+.refs .venue { margin: 0 0 .75rem; font-size: 1.0625rem; }
+.refs .actions { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-family: var(--sans); font-size: .9375rem; align-items: baseline; }
+.refs .actions button {
+  font: inherit; color: var(--link); background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 2px; text-underline-offset: .22em;
+}
+.refs details { margin-top: .75rem; }
+.refs summary { font-family: var(--sans); font-size: .9375rem; color: var(--slate); cursor: pointer; }
+.refs pre {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: .8125rem; line-height: 1.6;
+  background: var(--panel); padding: 1rem 1.25rem; border-radius: 4px; overflow-x: auto; margin: .75rem 0 0;
+}
+html:not(.js) .copy { display: none; }
+.also { max-width: var(--measure); color: var(--slate); font-size: 1.0625rem; }
 
-        .hero-name {
-            font-family: var(--display);
-            font-weight: 600;
-            font-size: clamp(3.2rem, 8.5vw, 7.5rem);
-            line-height: 0.98;
-            letter-spacing: -0.03em;
-            color: #f2f5fa;
-            margin-bottom: 1.6rem;
-            opacity: 0;
-            animation: reveal 0.9s ease 0.45s both;
-            max-width: 14ch;
-        }
-        .hero-name .last {
-            display: block;
-            color: transparent;
-            -webkit-text-stroke: 1.5px var(--amber);
-        }
+/* software */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 5rem; }
+.two > div { max-width: var(--measure); }
+.plain { list-style: none; padding: 0; margin: 0; }
+.plain li { padding: .9rem 0; border-top: 1px solid var(--rule); }
+.plain li:last-child { border-bottom: 1px solid var(--rule); }
+.plain .small { display: block; font-size: 1rem; color: var(--slate); line-height: 1.5; margin-top: .15rem; }
 
-        .hero-tagline {
-            font-size: 1.05rem;
-            font-weight: 300;
-            color: var(--dim);
-            max-width: 46ch;
-            margin-bottom: 2.6rem;
-            opacity: 0;
-            animation: reveal 0.9s ease 0.65s both;
-        }
+/* contact */
+.contact p.big { font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.3; font-weight: 300; max-width: 34rem; margin-bottom: 1.5rem; }
+.contact ul { font-family: var(--sans); font-size: 1.0625rem; list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .75rem 2rem; }
 
-        .hero-cta {
-            display: flex;
-            gap: 1.1rem;
-            flex-wrap: wrap;
-            opacity: 0;
-            animation: reveal 0.9s ease 0.85s both;
-        }
-        .btn-primary, .btn-ghost {
-            font-family: var(--mono);
-            font-size: 0.72rem;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            text-decoration: none;
-            padding: 0.95rem 2.1rem;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            display: inline-block;
-        }
-        .btn-primary {
-            background: var(--amber);
-            color: var(--void);
-            border: 1px solid var(--amber);
-        }
-        .btn-primary:hover {
-            background: transparent;
-            color: var(--amber);
-            box-shadow: 0 0 30px rgba(255,180,84,0.25);
-        }
-        .btn-ghost {
-            background: transparent;
-            color: var(--dim);
-            border: 1px solid var(--line);
-        }
-        .btn-ghost:hover { border-color: var(--plasma); color: var(--plasma); }
+footer { padding-top: 6rem; padding-bottom: 2.5rem; font-family: var(--sans); font-size: .875rem; color: var(--slate); }
 
-        .hero-stats {
-            position: absolute;
-            right: 3rem;
-            bottom: 7rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.6rem;
-            text-align: right;
-            opacity: 0;
-            animation: reveal 0.9s ease 1.05s both;
-        }
-        .stat-label {
-            font-family: var(--mono);
-            font-size: 0.58rem;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: var(--faint);
-            margin-bottom: 0.15rem;
-        }
-        .stat-value {
-            font-family: var(--display);
-            font-weight: 500;
-            font-size: 1.45rem;
-            color: var(--amber);
-            line-height: 1.1;
-        }
-
-        .hero-scroll {
-            position: absolute;
-            left: 3rem;
-            bottom: 2.2rem;
-            z-index: 2;
-            font-family: var(--mono);
-            font-size: 0.58rem;
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-            color: var(--faint);
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-        }
-        .hero-scroll::after {
-            content: '';
-            width: 1px;
-            height: 36px;
-            background: linear-gradient(to bottom, var(--amber), transparent);
-            animation: drip 2.2s ease infinite;
-        }
-        @keyframes drip {
-            0% { transform: scaleY(0); transform-origin: top; }
-            45% { transform: scaleY(1); transform-origin: top; }
-            55% { transform: scaleY(1); transform-origin: bottom; }
-            100% { transform: scaleY(0); transform-origin: bottom; }
-        }
-
-        @keyframes reveal {
-            from { opacity: 0; transform: translateY(22px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ── STATUS STRIP (live data) ───────────────────────────────────── */
-        .status-strip {
-            border-top: 1px solid var(--line);
-            border-bottom: 1px solid var(--line);
-            background: var(--void-2);
-        }
-        .status-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0.8rem 3rem;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem 3rem;
-            font-family: var(--mono);
-            font-size: 0.68rem;
-            letter-spacing: 0.06em;
-        }
-        .status-item {
-            display: flex;
-            align-items: baseline;
-            gap: 0.7rem;
-            color: var(--dim);
-            min-width: 0;
-            overflow: hidden;
-            max-width: 100%;
-        }
-        .status-key {
-            color: var(--amber);
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            font-size: 0.6rem;
-            flex-shrink: 0;
-        }
-        .status-key::before {
-            content: '●';
-            font-size: 0.5rem;
-            margin-right: 0.5rem;
-            color: var(--plasma);
-            /* Deliberately not animated: these values are hardcoded, and a
-               pulsing dot would imply a live feed that no longer exists. */
-        }
-        .status-item > span:not(.status-key) {
-            min-width: 0;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            overflow-wrap: break-word;
-            word-break: break-word;
-            flex: 1 1 0;
-        }
-        .status-item a {
-            color: var(--dim);
-            text-decoration: none;
-            border-bottom: 1px dotted var(--faint);
-            transition: color 0.2s;
-            min-width: 0;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            display: block;
-            max-width: 100%;
-        }
-        .status-item a:hover { color: var(--plasma); }
-
-        /* ── TICKER ─────────────────────────────────────────────────────── */
-        .ticker-wrap {
-            overflow: hidden;
-            padding: 0.85rem 0;
-            border-bottom: 1px solid var(--line);
-        }
-        .ticker {
-            display: flex;
-            gap: 4rem;
-            width: max-content;
-            animation: ticker 36s linear infinite;
-            white-space: nowrap;
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .ticker { animation: none; flex-wrap: wrap; white-space: normal; width: auto; padding: 0 3rem; gap: 1rem 2.5rem; }
-        }
-        .ticker-item {
-            font-family: var(--mono);
-            font-size: 0.62rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--dim);
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-        .ticker-item, .ticker-item * {
-            font-size: 0.62rem !important;
-            line-height: 1.5;
-        }
-        .ticker-item::before {
-            content: '+';
-            color: var(--amber);
-        }
-        @keyframes ticker {
-            from { transform: translateX(0); }
-            to { transform: translateX(-50%); }
-        }
-
-        /* ── SECTIONS ───────────────────────────────────────────────────── */
-        .section {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 4.5rem 3rem;
-        }
-        /* The scroll-reveal start state is scoped to .js (set by an inline
-           script in <head>) so that without JavaScript every section renders
-           visible instead of staying at opacity 0 forever. */
-        .js .section {
-            opacity: 0;
-            transform: translateY(26px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-        .js .section.visible { opacity: 1; transform: translateY(0); }
-        @media (prefers-reduced-motion: reduce) {
-            .js .section { opacity: 1; transform: none; }
-        }
-
-        .section-header {
-            display: flex;
-            align-items: baseline;
-            gap: 1.4rem;
-            margin-bottom: 4rem;
-        }
-        .section-num {
-            font-family: var(--mono);
-            font-size: 0.62rem;
-            letter-spacing: 0.2em;
-            color: var(--amber);
-            border: 1px solid var(--line-strong);
-            padding: 0.25rem 0.65rem;
-            flex-shrink: 0;
-        }
-        .section-title {
-            font-family: var(--display);
-            font-weight: 500;
-            font-size: clamp(1.9rem, 4vw, 3rem);
-            letter-spacing: -0.02em;
-            color: #f2f5fa;
-            line-height: 1.1;
-        }
-        .section-line { flex: 1; height: 1px; background: var(--line); }
-
-        /* ── ABOUT ──────────────────────────────────────────────────────── */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 5fr 7fr;
-            gap: 5rem;
-            align-items: start;
-        }
-        .about-aside {
-            position: sticky;
-            top: 7rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.6rem;
-        }
-        .about-portrait {
-            position: relative;
-            border: 1px solid var(--line-strong);
-            background: var(--void-2);
-            overflow: hidden;
-        }
-        .about-portrait img {
-            display: block;
-            width: 100%;
-            height: auto;
-            /* The source is shot on white; damping it keeps the panel from
-               punching a hole in the dark layout. Restored on hover. */
-            filter: grayscale(0.35) contrast(1.04) brightness(0.92);
-            transition: filter 0.4s ease;
-        }
-        .about-portrait:hover img { filter: none; }
-        .about-portrait figcaption {
-            position: absolute;
-            left: 0; right: 0; bottom: 0;
-            padding: 0.75rem 1rem;
-            background: linear-gradient(to top, rgba(5,8,16,0.92), transparent);
-            font-family: var(--mono);
-            font-size: 0.56rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--dim);
-        }
-        .about-readouts {
-            display: grid;
-            gap: 1px;
-            background: var(--line);
-            border: 1px solid var(--line);
-        }
-        .readout {
-            background: var(--void-2);
-            padding: 1.3rem 1.5rem;
-            position: relative;
-        }
-        .readout::before {
-            content: attr(data-idx);
-            position: absolute;
-            top: 1.3rem; right: 1.5rem;
-            font-family: var(--mono);
-            font-size: 0.55rem;
-            color: var(--faint);
-            letter-spacing: 0.15em;
-        }
-        .readout-label {
-            font-family: var(--mono);
-            font-size: 0.56rem;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: var(--faint);
-            margin-bottom: 0.35rem;
-        }
-        .readout-name {
-            font-weight: 500;
-            font-size: 1.02rem;
-            color: #eef2f8;
-            line-height: 1.35;
-        }
-        .readout-sub { font-size: 0.8rem; color: var(--dim); margin-top: 0.15rem; }
-
-        .about-body p {
-            font-size: 1.04rem;
-            font-weight: 300;
-            line-height: 1.9;
-            color: var(--text);
-            margin-bottom: 1.5rem;
-        }
-        .about-body strong { color: var(--amber); font-weight: 500; }
-        .about-body p:first-child::before {
-            content: '§';
-            color: var(--amber);
-            font-family: var(--mono);
-            margin-right: 0.6rem;
-        }
-
-        /* ── SKILLS / INSTRUMENTATION ───────────────────────────────────── */
-        .skills-layout {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1px;
-            background: var(--line);
-            border: 1px solid var(--line);
-        }
-        .skill-panel {
-            background: var(--void);
-            padding: 2.3rem 2.2rem;
-            transition: background 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        .skill-panel::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 2px;
-            background: linear-gradient(90deg, var(--amber), transparent 65%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-        .skill-panel:hover { background: var(--void-2); }
-        .skill-panel:hover::after { opacity: 1; }
-        .skill-panel-label {
-            font-family: var(--mono);
-            font-size: 0.6rem;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: var(--amber);
-            margin-bottom: 1.4rem;
-        }
-        .skill-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
-        .skill-list li {
-            font-size: 0.92rem;
-            font-weight: 300;
-            color: var(--text);
-            display: flex;
-            align-items: baseline;
-            gap: 0.75rem;
-        }
-        .skill-list li::before {
-            content: '▸';
-            color: var(--faint);
-            font-size: 0.7rem;
-        }
-
-        /* ── OBSERVATION LOG (projects) ─────────────────────────────────── */
-        .log-head {
-            display: grid;
-            grid-template-columns: 4rem 15rem 1fr 9rem 2.5rem;
-            gap: 1.8rem;
-            padding: 0 1.2rem 0.8rem;
-            border-bottom: 1px solid var(--line-strong);
-            font-family: var(--mono);
-            font-size: 0.64rem;
-            letter-spacing: 0.24em;
-            text-transform: uppercase;
-            color: var(--faint);
-        }
-        .projects-list { display: flex; flex-direction: column; }
-        .project-item {
-            display: grid;
-            grid-template-columns: 4rem 15rem 1fr 9rem 2.5rem;
-            gap: 1.8rem;
-            align-items: start;
-            padding: 1.5rem 1.2rem;
-            border-bottom: 1px solid var(--line);
-            text-decoration: none;
-            color: inherit;
-            position: relative;
-            transition: background 0.3s ease;
-        }
-        /* Inline observation plate (thumbnail) sitting beside each entry */
-        .project-thumb {
-            width: 100%;
-            aspect-ratio: 3 / 2;
-            overflow: hidden;
-            border: 1px solid var(--line-strong);
-            background: var(--void-2);
-            position: relative;
-        }
-        .project-thumb img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.4s ease;
-        }
-        .project-item:hover .project-thumb img { transform: scale(1.05); }
-        .project-thumb.is-empty::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: url('static/python-logo.svg') center / 42% auto no-repeat;
-            opacity: 0.9;
-        }
-        .project-item:hover { background: var(--void-2); }
-        .project-item::before {
-            content: '';
-            position: absolute;
-            left: 0; top: 0; bottom: 0;
-            width: 2px;
-            background: var(--amber);
-            transform: scaleY(0);
-            transition: transform 0.3s ease;
-        }
-        .project-item:hover::before { transform: scaleY(1); }
-
-        .project-num {
-            font-family: var(--mono);
-            font-size: 0.74rem;
-            letter-spacing: 0.1em;
-            color: var(--faint);
-            padding-top: 0.45rem;
-        }
-        .project-num::before { content: '№ '; color: var(--amber-dim); }
-        .project-tag {
-            font-family: var(--mono);
-            font-size: 0.66rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--plasma);
-            margin-bottom: 0.55rem;
-        }
-        .project-title {
-            font-family: var(--display);
-            font-weight: 500;
-            font-size: clamp(1.4rem, 2.6vw, 2rem);
-            letter-spacing: -0.015em;
-            color: #eef2f8;
-            line-height: 1.25;
-            margin-bottom: 0.7rem;
-            transition: color 0.25s ease;
-        }
-        .project-item:hover .project-title { color: var(--amber); }
-        .project-desc {
-            font-size: 1.02rem;
-            font-weight: 300;
-            color: var(--dim);
-            line-height: 1.7;
-            max-width: 60ch;
-        }
-        /* Pointer from a log entry to its paper. Deliberately not an <a>:
-           the whole row is already one, and anchors cannot nest. */
-        .project-xref {
-            font-family: var(--mono);
-            font-size: 0.78rem;
-            letter-spacing: 0.08em;
-            color: var(--plasma);
-            white-space: nowrap;
-        }
-        .project-meta {
-            font-family: var(--mono);
-            font-size: 0.88rem;
-            letter-spacing: 0.12em;
-            color: var(--faint);
-            align-self: center;
-            display: flex;
-            flex-direction: column;
-            gap: 0.45rem;
-        }
-        .project-status {
-            color: var(--amber);
-            text-transform: uppercase;
-            letter-spacing: 0.18em;
-            font-size: 0.62rem;
-        }
-        .project-arrow {
-            font-family: var(--mono);
-            font-size: 1rem;
-            color: var(--faint);
-            align-self: center;
-            justify-self: end;
-            transition: transform 0.25s ease, color 0.25s ease;
-        }
-        .project-item:hover .project-arrow {
-            color: var(--amber);
-            transform: translateX(5px);
-        }
-
-        /* ── PUBLICATIONS ───────────────────────────────────────────────── */
-        .pubs { display: flex; flex-direction: column; gap: 1.5rem; }
-        .pub {
-            border: 1px solid var(--line);
-            border-left: 2px solid var(--amber);
-            background: var(--void-2);
-            padding: 2rem 2.2rem;
-        }
-        .pub-venue {
-            font-family: var(--mono);
-            font-size: 0.6rem;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: var(--plasma);
-            margin-bottom: 1rem;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem 1.1rem;
-        }
-        .pub-venue .pub-year { color: var(--faint); }
-        .pub-title {
-            font-family: var(--display);
-            font-weight: 500;
-            font-size: clamp(1.25rem, 2.2vw, 1.65rem);
-            letter-spacing: -0.015em;
-            color: #eef2f8;
-            line-height: 1.3;
-            margin-bottom: 1.1rem;
-        }
-        .pub-authors {
-            font-size: 0.92rem;
-            font-weight: 300;
-            line-height: 1.8;
-            color: var(--dim);
-            margin-bottom: 0.9rem;
-        }
-        /* Standard CV convention: the author's own name is emphasised so a
-           reader can find them in a long author list. */
-        .pub-authors .self { color: var(--amber); font-weight: 500; }
-        .pub-cite {
-            font-size: 0.92rem;
-            font-weight: 300;
-            color: var(--text);
-            margin-bottom: 1.6rem;
-        }
-        .pub-cite em { font-style: italic; color: var(--dim); }
-        .pub-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
-        .pub-btn {
-            font-family: var(--mono);
-            font-size: 0.62rem;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            text-decoration: none;
-            padding: 0.7rem 1.3rem;
-            border: 1px solid var(--line);
-            background: transparent;
-            color: var(--dim);
-            cursor: pointer;
-            transition: border-color 0.25s ease, color 0.25s ease;
-        }
-        .pub-btn:hover { border-color: var(--amber); color: var(--amber); }
-        .pub-btn[data-copied="true"] { border-color: var(--plasma); color: var(--plasma); }
-        .pub-bibtex {
-            margin-top: 1.4rem;
-            border-top: 1px solid var(--line);
-            padding-top: 1.2rem;
-        }
-        .pub-bibtex summary {
-            font-family: var(--mono);
-            font-size: 0.62rem;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--faint);
-            cursor: pointer;
-        }
-        .pub-bibtex pre {
-            margin-top: 1rem;
-            overflow-x: auto;
-            font-family: var(--mono);
-            font-size: 0.72rem;
-            line-height: 1.7;
-            color: var(--dim);
-        }
-        /* Without JS the copy button cannot work, so hide it and let the
-           <details> fallback carry the BibTeX on its own. */
-        html:not(.js) .pub-btn--copy { display: none; }
-
-        /* ── CONTACT ────────────────────────────────────────────────────── */
-        .contact-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 5rem;
-            align-items: start;
-        }
-        .contact-intro {
-            font-family: var(--display);
-            font-weight: 400;
-            font-size: clamp(1.5rem, 2.8vw, 2.3rem);
-            letter-spacing: -0.015em;
-            color: #eef2f8;
-            line-height: 1.4;
-        }
-        .contact-intro em {
-            font-style: normal;
-            color: var(--amber);
-        }
-        .contact-links { display: flex; flex-direction: column; }
-        .contact-link-item {
-            display: grid;
-            grid-template-columns: 90px 1fr auto;
-            gap: 1.4rem;
-            align-items: center;
-            text-decoration: none;
-            color: inherit;
-            padding: 1.4rem 0.4rem;
-            border-bottom: 1px solid var(--line);
-            transition: all 0.25s ease;
-        }
-        .contact-link-item:first-child { border-top: 1px solid var(--line); }
-        .contact-link-item:hover { border-bottom-color: var(--amber); padding-left: 0.9rem; }
-        .contact-link-label {
-            font-family: var(--mono);
-            font-size: 0.58rem;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: var(--faint);
-        }
-        .contact-link-value {
-            font-size: 1rem;
-            color: var(--text);
-            transition: color 0.25s ease;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-        .contact-link-item:hover .contact-link-value { color: var(--amber); }
-        .contact-link-arrow {
-            font-family: var(--mono);
-            color: var(--faint);
-            transition: color 0.25s ease, transform 0.25s ease;
-        }
-        .contact-link-item:hover .contact-link-arrow {
-            color: var(--amber);
-            transform: translateX(4px);
-        }
-
-        /* ── FOOTER ─────────────────────────────────────────────────────── */
-        footer { border-top: 1px solid var(--line); }
-        .footer-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem 3rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-        .footer-inner p {
-            font-family: var(--mono);
-            font-size: 0.6rem;
-            letter-spacing: 0.12em;
-            color: var(--faint);
-        }
-        .footer-coords { color: var(--amber-dim) !important; }
-
-        /* ── RESPONSIVE ─────────────────────────────────────────────────── */
-        @media (max-width: 1024px) {
-            .hero-stats { position: static; flex-direction: row; gap: 2.5rem; text-align: left; margin-top: 3rem; }
-            .about-grid { grid-template-columns: 1fr; gap: 3rem; }
-            .about-aside { position: static; }
-            .about-portrait { max-width: 260px; }
-            .about-readouts { grid-template-columns: 1fr 1fr; }
-            .skills-layout { grid-template-columns: 1fr 1fr; }
-            .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
-            nav { padding: 1.1rem 2rem; }
-            .nav-links { gap: 1.5rem; }
-        }
-        @media (max-width: 768px) {
-            nav { padding: 1rem 1.4rem; }
-            /* Five uppercase mono links with '/' prefixes stop fitting well
-               before 768px, so the overlay takes over here rather than at 480. */
-            .nav-links { display: none; }
-            .nav-hamburger { display: flex; }
-            .section { padding: 5rem 1.4rem; }
-            .divider { padding: 0 1.4rem; }
-            .hero-inner { padding: 7rem 1.4rem 3rem; }
-            .hero-scroll { left: 1.4rem; }
-            .status-inner { padding: 0.8rem 1.4rem; flex-direction: column; gap: 0.55rem; }
-            .skills-layout { grid-template-columns: 1fr; }
-            .about-readouts { grid-template-columns: 1fr; }
-            .log-head { display: none; }
-            .project-item { grid-template-columns: 1fr; gap: 0.8rem; padding: 2rem 1rem; }
-            .project-num { padding-top: 0; }
-            .project-thumb { max-width: 320px; }
-            .project-meta { flex-direction: row; gap: 1.4rem; padding-top: 0; }
-            .project-arrow { display: none; }
-            .hero-stats { flex-wrap: wrap; gap: 1.6rem; }
-            .contact-link-item { grid-template-columns: 72px 1fr auto; gap: 0.9rem; }
-        }
-        @media (max-width: 480px) {
-            .section { padding: 4rem 1.1rem; }
-            .hero-inner { padding: 6rem 1.1rem 2.5rem; }
-            .hero-scroll { left: 1.1rem; }
-            .divider { padding: 0 1.1rem; }
-            .hero-stats { gap: 1.2rem 2rem; }
-            .contact-link-item { grid-template-columns: 60px 1fr auto; }
-        }
-        @media (max-width: 360px) {
-            .section { padding: 3.5rem 1rem; }
-            .hero-inner { padding: 5.5rem 1rem 2rem; }
-            .status-inner { padding: 0.7rem 1rem; }
-        }
-
-        /* ── HAMBURGER BUTTON ────────────────────────────────────────────── */
-        .nav-hamburger {
-            display: none;
-            flex-direction: column;
-            justify-content: space-between;
-            width: 26px;
-            height: 18px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 0;
-            z-index: 200;
-        }
-        .nav-hamburger span {
-            display: block;
-            width: 100%;
-            height: 1px;
-            background: var(--dim);
-            transition: background 0.25s ease, transform 0.3s ease, opacity 0.3s ease;
-        }
-        .nav-hamburger.open span:nth-child(1) {
-            transform: translateY(8.5px) rotate(45deg);
-            background: var(--amber);
-        }
-        .nav-hamburger.open span:nth-child(2) { opacity: 0; }
-        .nav-hamburger.open span:nth-child(3) {
-            transform: translateY(-8.5px) rotate(-45deg);
-            background: var(--amber);
-        }
-
-        /* ── MOBILE NAV OVERLAY ──────────────────────────────────────────── */
-        .nav-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 150;
-            background: rgba(5,8,16,0.97);
-            backdrop-filter: blur(12px);
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-        .nav-overlay.open { display: flex; }
-        .nav-overlay ul {
-            list-style: none;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-        }
-        .nav-overlay ul li a {
-            display: block;
-            font-family: var(--mono);
-            font-size: 0.88rem;
-            letter-spacing: 0.24em;
-            text-transform: uppercase;
-            color: var(--dim);
-            text-decoration: none;
-            padding: 1.4rem 2rem;
-            border-bottom: 1px solid var(--line);
-            transition: color 0.25s ease, padding-left 0.25s ease;
-        }
-        .nav-overlay ul li:first-child a { border-top: 1px solid var(--line); }
-        .nav-overlay ul li a::before {
-            content: '/';
-            color: var(--faint);
-            margin-right: 0.55em;
-        }
-        .nav-overlay ul li a:hover,
-        .nav-overlay ul li a:focus-visible { color: var(--amber); padding-left: 2.6rem; }
-
-        /* Grain overlay */
-        body::after {
-            content: '';
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 999;
-            opacity: 0.028;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-        }
-    </style>
+/* ── responsive ──────────────────────────────── */
+@media (max-width: 1000px) {
+  .entry { grid-template-columns: 6.5rem minmax(0, 1fr); }
+  .entry figure { grid-column: 2; max-width: 26rem; }
+}
+@media (max-width: 760px) {
+  .wrap { padding-left: 1.25rem; padding-right: 1.25rem; }
+  body { font-size: 1.125rem; }
+  .about { grid-template-columns: 1fr; }
+  .facts { display: grid; grid-template-columns: 7rem 1fr; gap: 0 1.25rem; align-items: start; }
+  .facts img { grid-row: span 8; margin: 0; }
+  .facts dt:first-of-type { margin-top: 0; }
+  .entry { grid-template-columns: 1fr; gap: .5rem; padding: 2rem 0; }
+  .entry figure { grid-column: 1; margin-top: .75rem; }
+  .when em { display: inline; margin-left: .5rem; }
+  .two { grid-template-columns: 1fr; }
+  .refs > li { padding-left: 2.25rem; }
+  .transit-controls { flex-wrap: wrap; }
+  .transit .tick { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-    <a class="skip-link" href="#about">Skip to content</a>
+<header class="wrap top">
+  <a class="me" href="/">Rishabh Garg</a>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#software">Software</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="static/Resume.pdf">CV (PDF)</a></li>
+    </ul>
+  </nav>
+</header>
 
-    <div class="spectrum" aria-hidden="true"></div>
+<main id="main">
+  <div class="wrap hero">
+    <h1>Rishabh <span>Garg</span></h1>
+    <p class="lede">I study physics at Caltech and write code that looks for volcanic moons around planets beyond the solar system.</p>
+    <ul class="hero-links">
+      <li><a href="#research">See the research</a></li>
+      <li><a href="#publications">Read the papers</a></li>
+      <li><a href="mailto:rgarg@rishabhgarg.dev">Email me</a></li>
+    </ul>
 
-    <!-- Mobile nav overlay -->
-    <div class="nav-overlay" id="nav-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
-        <ul>
-            <li><a href="#about" class="nav-overlay-link">About</a></li>
-            <li><a href="#toolkit" class="nav-overlay-link">Skills</a></li>
-            <li><a href="#publications" class="nav-overlay-link">Publications</a></li>
-            <li><a href="#log" class="nav-overlay-link">Research</a></li>
-            <li><a href="#contact" class="nav-overlay-link">Contact</a></li>
-            <li><a href="static/Resume.pdf" class="nav-overlay-link" target="_blank" rel="noopener noreferrer">Résumé</a></li>
-        </ul>
+    <figure class="transit" id="fig1">
+      <div class="transit-stage">
+        <svg id="transit-svg" viewBox="0 0 1000 560" role="img" aria-labelledby="fig1-cap">
+          <defs>
+            <radialGradient id="limb" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="var(--star-core)"/>
+              <stop offset="62%" stop-color="var(--sodium)"/>
+              <stop offset="100%" stop-color="var(--star-limb)"/>
+            </radialGradient>
+            <clipPath id="plot-clip"><rect x="60" y="360" width="900" height="180"/></clipPath>
+          </defs>
+          <circle cx="500" cy="170" r="150" fill="url(#limb)"/>
+          <g id="bodies">
+            <circle id="moon-back" class="body" r="7.5" cx="-50" cy="-50"/>
+            <circle id="planet" class="body" r="21" cx="-50" cy="-50"/>
+            <circle id="moon-front" class="body" r="7.5" cx="-50" cy="-50"/>
+          </g>
+          <line class="axis" x1="60" y1="540" x2="960" y2="540"/>
+          <line class="axis" x1="60" y1="360" x2="60" y2="540"/>
+          <text class="tick" x="52" y="374" text-anchor="end">1.000</text>
+          <text class="tick" x="52" y="540" text-anchor="end" id="ymin-label">0.975</text>
+          <text class="tick" x="960" y="532" text-anchor="end">time →</text>
+          <text class="tick" x="72" y="352">relative brightness of the star</text>
+          <g clip-path="url(#plot-clip)">
+            <path id="ref-path" class="ref" d=""/>
+            <path id="curve-path" class="curve" d=""/>
+          </g>
+          <line id="cursor" class="cursor" x1="60" x2="60" y1="360" y2="540"/>
+          <circle id="cursor-dot" class="dot" r="4.5" cx="60" cy="370"/>
+        </svg>
+      </div>
+      <div class="transit-controls">
+        <button type="button" id="play" aria-pressed="true">Pause</button>
+        <label>Time <input type="range" id="scrub" min="0" max="599" value="0" aria-describedby="fig1-cap"></label>
+      </div>
+      <figcaption id="fig1-cap"><b>Figure 1.</b> A gas giant and its moon crossing their star. The solid line is the star's brightness. The dashed line is what the planet alone would produce, so every gap between the two is the moon. Sizes are exaggerated, and the star is drawn darker at its edge (limb darkening). The real signal I search for is subtler: sodium and sulfur gas vented by a volcanic, Io-like moon, seen as extra absorption in the planet's spectrum.</figcaption>
+    </figure>
+  </div>
+
+  <section class="wrap" id="about" aria-labelledby="about-h">
+    <h2 id="about-h">About</h2>
+    <div class="about">
+      <div class="prose">
+        <p>I'm a first-year at the California Institute of Technology, class of 2030, studying physics with a lot of applied mathematics and computing alongside it.</p>
+        <p>Since June 2025 I've worked with Dr.&nbsp;Apurva Oza in Caltech's Division of Geological and Planetary Sciences on exomoons, the moons of planets around other stars. Most of that work is computational: Monte Carlo models of gas escaping a volcanic moon, and fast radiative transfer to predict what telescopes would see. Before Caltech I did network analysis of online terms of service with Prof.&nbsp;Hari Sundaram's Crowd Dynamics Lab at UIUC, and captained a CERN Beamline for Schools team whose proposal placed in the top 50 of 508 from 72 countries.</p>
+        <p>I care about open, reusable scientific software. I review submissions for the Journal of Open Source Software and publish my own code on GitHub. Away from a terminal I follow Formula&nbsp;1, play padel, read science fiction, and make documentary and news videos.</p>
+      </div>
+      <dl class="facts">
+        <img src="static/portrait.jpg" width="600" height="600" alt="Rishabh Garg" loading="lazy" decoding="async">
+        <dt>Studying</dt><dd>Physics, Caltech, class of 2030</dd>
+        <dt>Research group</dt><dd>Apurva Oza, Caltech GPS</dd>
+        <dt>Reviewing for</dt><dd>Journal of Open Source Software</dd>
+        <dt>Recent honours</dt><dd>National Science Bowl, 4th at the JPL regional (2025); Congressional Award (2026)</dd>
+      </dl>
     </div>
+  </section>
 
-    <!-- Nav -->
-    <nav>
-        <a class="nav-logo" id="nav-logo" href="#">R. Garg</a>
-        <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#toolkit">Skills</a></li>
-            <li><a href="#publications">Publications</a></li>
-            <li><a href="#log">Research</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <li><a href="static/Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé</a></li>
-        </ul>
-        <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-    </nav>
-
-    <!-- Hero -->
-    <header class="hero">
-        <canvas id="fieldCanvas" aria-hidden="true"></canvas>
-        <div class="hero-inner">
-            <p class="hero-eyebrow" id="hero-eyebrow"><span class="sigil" aria-hidden="true">iℏ ∂ₜψ = Ĥψ</span>Physics · Computation</p>
-            <h1 class="hero-name" id="hero-name">Rishabh<span class="last">Garg</span></h1>
-            <p class="hero-tagline" id="hero-tagline">Student researcher working across physics, mathematics and computation.</p>
-            <div class="hero-cta">
-                <a class="btn-primary" id="hero-btn-primary" href="#log">View Research →</a>
-                <a class="btn-ghost" id="hero-btn-resume" href="static/Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé ↗</a>
-                <a class="btn-ghost" id="hero-btn-ghost" href="#contact">Get in Touch</a>
-            </div>
-            <div class="hero-stats" id="hero-stats">
-                <div class="stat-item">
-                    <div class="stat-label">Published in</div>
-                    <div class="stat-value">MNRAS</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-label">Researching with</div>
-                    <div class="stat-value">Caltech & JPL</div>
-                </div>
-            </div>
+  <section class="wrap" id="research" aria-labelledby="research-h">
+    <h2 id="research-h">Research</h2>
+    <ol class="entries" reversed>
+      <li class="entry">
+        <div class="when">2026<em>In progress</em></div>
+        <div class="text">
+          <h3>How much sodium do hot Jupiters hold?</h3>
+          <p class="where">Caltech, with Apurva Oza</p>
+          <p>I apply the optically thin sodium-absorption method of Hoeijmakers et&nbsp;al. (2020) to the ten hot Jupiters in the Langeveld et&nbsp;al. (2022) HARPS sodium survey. From each detection I derive a minimum mass of neutral sodium and a minimum mass-loss rate set by photoionization, then ask whether a volcanic satellite could supply it. WASP-49&nbsp;b and HD&nbsp;189733&nbsp;b anchor the comparison.</p>
         </div>
-        <div class="hero-scroll" aria-hidden="true">Scroll</div>
-    </header>
+        <figure>
+          <svg class="spec" viewBox="0 0 600 200" role="img" aria-label="Schematic of the sodium D doublet: two absorption lines near 589.0 and 589.6 nanometres.">
+            <line class="mark" x1="168.4" y1="8" x2="168.4" y2="162"/>
+            <line class="mark" x1="424.3" y1="8" x2="424.3" y2="162"/>
+            <path class="line" d="M0.0 12.0 L2.1 12.0 L4.3 12.0 L6.4 12.0 L8.6 12.0 L10.7 12.0 L12.9 12.0 L15.0 12.0 L17.1 12.0 L19.3 12.0 L21.4 12.0 L23.6 12.0 L25.7 12.0 L27.9 12.0 L30.0 12.0 L32.1 12.0 L34.3 12.0 L36.4 12.0 L38.6 12.0 L40.7 12.0 L42.9 12.0 L45.0 12.0 L47.1 12.0 L49.3 12.0 L51.4 12.0 L53.6 12.0 L55.7 12.0 L57.9 12.0 L60.0 12.0 L62.1 12.0 L64.3 12.0 L66.4 12.0 L68.6 12.0 L70.7 12.0 L72.9 12.0 L75.0 12.0 L77.1 12.0 L79.3 12.0 L81.4 12.0 L83.6 12.0 L85.7 12.0 L87.9 12.0 L90.0 12.0 L92.1 12.0 L94.3 12.1 L96.4 12.1 L98.6 12.2 L100.7 12.2 L102.9 12.4 L105.0 12.5 L107.1 12.8 L109.3 13.1 L111.4 13.5 L113.6 14.1 L115.7 14.9 L117.9 15.9 L120.0 17.2 L122.1 18.9 L124.3 21.0 L126.4 23.6 L128.6 26.8 L130.7 30.6 L132.9 35.1 L135.0 40.3 L137.1 46.3 L139.3 53.0 L141.4 60.4 L143.6 68.5 L145.7 77.2 L147.9 86.2 L150.0 95.4 L152.1 104.6 L154.3 113.6 L156.4 122.1 L158.6 129.8 L160.7 136.6 L162.9 142.1 L165.0 146.1 L167.1 148.7 L169.3 149.5 L171.4 148.7 L173.6 146.1 L175.7 142.1 L177.9 136.6 L180.0 129.8 L182.1 122.1 L184.3 113.6 L186.4 104.6 L188.6 95.4 L190.7 86.2 L192.9 77.2 L195.0 68.5 L197.1 60.4 L199.3 53.0 L201.4 46.3 L203.6 40.3 L205.7 35.1 L207.9 30.6 L210.0 26.8 L212.1 23.6 L214.3 21.0 L216.4 18.9 L218.6 17.2 L220.7 15.9 L222.9 14.9 L225.0 14.1 L227.1 13.5 L229.3 13.1 L231.4 12.8 L233.6 12.5 L235.7 12.4 L237.9 12.2 L240.0 12.2 L242.1 12.1 L244.3 12.1 L246.4 12.0 L248.6 12.0 L250.7 12.0 L252.9 12.0 L255.0 12.0 L257.1 12.0 L259.3 12.0 L261.4 12.0 L263.6 12.0 L265.7 12.0 L267.9 12.0 L270.0 12.0 L272.1 12.0 L274.3 12.0 L276.4 12.0 L278.6 12.0 L280.7 12.0 L282.9 12.0 L285.0 12.0 L287.1 12.0 L289.3 12.0 L291.4 12.0 L293.6 12.0 L295.7 12.0 L297.9 12.0 L300.0 12.0 L302.1 12.0 L304.3 12.0 L306.4 12.0 L308.6 12.0 L310.7 12.0 L312.9 12.0 L315.0 12.0 L317.1 12.0 L319.3 12.0 L321.4 12.0 L323.6 12.0 L325.7 12.0 L327.9 12.0 L330.0 12.0 L332.1 12.0 L334.3 12.0 L336.4 12.0 L338.6 12.0 L340.7 12.0 L342.9 12.0 L345.0 12.0 L347.1 12.0 L349.3 12.0 L351.4 12.1 L353.6 12.1 L355.7 12.2 L357.9 12.2 L360.0 12.3 L362.1 12.5 L364.3 12.7 L366.4 13.0 L368.6 13.4 L370.7 14.0 L372.9 14.7 L375.0 15.6 L377.1 16.7 L379.3 18.2 L381.4 20.0 L383.6 22.3 L385.7 25.0 L387.9 28.2 L390.0 32.0 L392.1 36.3 L394.3 41.2 L396.4 46.7 L398.6 52.6 L400.7 59.1 L402.9 65.9 L405.0 72.9 L407.1 79.9 L409.3 86.9 L411.4 93.5 L413.6 99.7 L415.7 105.2 L417.9 109.8 L420.0 113.3 L422.1 115.7 L424.3 116.9 L426.4 116.8 L428.6 115.4 L430.7 112.7 L432.9 108.9 L435.0 104.1 L437.1 98.5 L439.3 92.2 L441.4 85.5 L443.6 78.5 L445.7 71.4 L447.9 64.5 L450.0 57.8 L452.1 51.4 L454.3 45.5 L456.4 40.2 L458.6 35.4 L460.7 31.2 L462.9 27.5 L465.0 24.4 L467.1 21.8 L469.3 19.6 L471.4 17.9 L473.6 16.5 L475.7 15.4 L477.9 14.5 L480.0 13.8 L482.1 13.3 L484.3 13.0 L486.4 12.7 L488.6 12.5 L490.7 12.3 L492.9 12.2 L495.0 12.1 L497.1 12.1 L499.3 12.1 L501.4 12.0 L503.6 12.0 L505.7 12.0 L507.9 12.0 L510.0 12.0 L512.1 12.0 L514.3 12.0 L516.4 12.0 L518.6 12.0 L520.7 12.0 L522.9 12.0 L525.0 12.0 L527.1 12.0 L529.3 12.0 L531.4 12.0 L533.6 12.0 L535.7 12.0 L537.9 12.0 L540.0 12.0 L542.1 12.0 L544.3 12.0 L546.4 12.0 L548.6 12.0 L550.7 12.0 L552.9 12.0 L555.0 12.0 L557.1 12.0 L559.3 12.0 L561.4 12.0 L563.6 12.0 L565.7 12.0 L567.9 12.0 L570.0 12.0 L572.1 12.0 L574.3 12.0 L576.4 12.0 L578.6 12.0 L580.7 12.0 L582.9 12.0 L585.0 12.0 L587.1 12.0 L589.3 12.0 L591.4 12.0 L593.6 12.0 L595.7 12.0 L597.9 12.0 L600.0 12.0"/>
+            <text x="168.4" y="186" text-anchor="middle">D₂ 589.0 nm</text>
+            <text x="424.3" y="186" text-anchor="middle">D₁ 589.6 nm</text>
+          </svg>
+          <figcaption><b>Figure 2.</b> The sodium D doublet, the absorption feature these measurements rest on (schematic).</figcaption>
+        </figure>
+      </li>
 
-    <!-- Status strip -->
-    <div class="status-strip">
-        <div class="status-inner" id="status-strip">
-            <div class="status-item"><span class="status-key">Now</span><span id="status-now">Astrophysics research at Caltech &amp; JPL</span></div>
-            <div class="status-item"><span class="status-key">Published</span><span><a href="https://doi.org/10.1093/mnras/staf1526" target="_blank" rel="noopener noreferrer">MNRAS 546, staf1526 — volcanic satellites in Na, K, SO₂</a></span></div>
-            <div class="status-item"><span class="status-key">Reviewing</span><span>Journal of Open Source Software</span></div>
-            <div class="status-item"><span class="status-key">Based</span><span>Pasadena, California</span></div>
+      <li class="entry">
+        <div class="when">2026<em>In preparation</em></div>
+        <div class="text">
+          <h3>Quartz meteors at WASP-39&nbsp;b</h3>
+          <p class="where">Second author, led by Apurva Oza</p>
+          <p>JWST's MIRI instrument shows a tentative silicon dioxide signal at the hot Saturn WASP-39&nbsp;b. We argue it could come from outside the planet, delivered by a tidally heated, Io-like moon, rather than from the planet's own photochemistry. The case rests on coupled forward models built with dishoom, PROMETHEUS and SERPENS.</p>
         </div>
-    </div>
+        <div></div>
+      </li>
 
-    <!-- Ticker (items duplicated for seamless infinite scroll) -->
-    <div class="ticker-wrap" aria-hidden="true">
-        <div class="ticker" id="ticker">
-            <span class="ticker-item">Astrophysics Research — Caltech</span>
-            <span class="ticker-item">CERN Beamline for Schools — Shortlisted Winner</span>
-            <span class="ticker-item">Published: Monthly Notices of the Royal Astronomical Society</span>
-            <span class="ticker-item">JOSS Reviewer</span>
-            <span class="ticker-item">Radiative Transfer — PROMETHEUS</span>
-            <span class="ticker-item">Astrophysics Research — Caltech</span>
-            <span class="ticker-item">CERN Beamline for Schools — Shortlisted Winner</span>
-            <span class="ticker-item">Published: Monthly Notices of the Royal Astronomical Society</span>
-            <span class="ticker-item">JOSS Reviewer</span>
-            <span class="ticker-item">Radiative Transfer — PROMETHEUS</span>
+      <li class="entry">
+        <div class="when">2025<em>Published</em></div>
+        <div class="text">
+          <h3>Volcanic satellites venting Na, K and SO₂</h3>
+          <p class="where">Caltech, published in MNRAS</p>
+          <p>Modelled how gas from volcanic exomoons would appear in optical and infrared transit spectra, including the sodium signal around WASP-39&nbsp;b. My part was the Monte Carlo and radiative transfer modelling. The work also fed a DPS–EPSC 2025 presentation and proposals for ESO's Very Large Telescope (Period&nbsp;115) and JWST Cycle&nbsp;5. <a href="#pub-oza2025">Paper [2]</a></p>
         </div>
-    </div>
+        <figure>
+          <img src="static/combined_mcmc_prometheus_models-1.png" width="720" height="241" alt="Model fits of sodium absorption at WASP-39 b from MCMC runs with PROMETHEUS." loading="lazy" decoding="async">
+          <figcaption><b>Figure 3.</b> MCMC fits with PROMETHEUS models for the sodium signal at WASP-39&nbsp;b.</figcaption>
+        </figure>
+      </li>
 
-    <!-- About -->
-    <section id="about" class="section">
-        <div class="section-header">
-            <span class="section-num">SEC / 01</span>
-            <h2 class="section-title">About</h2>
-            <div class="section-line"></div>
+      <li class="entry">
+        <div class="when">2024<em>Ongoing</em></div>
+        <div class="text">
+          <h3>PROMETHEUS, made fast</h3>
+          <p class="where">Open source, <a href="https://github.com/rgphys/Prometheus">rgphys/Prometheus</a>; presented at the NASA Earth &amp; Planetary Cloud Workshop (2026)</p>
+          <p>Rewrote the radiative transfer code PROMETHEUS around vectorized NumPy and Numba, for roughly a 200-fold speedup. That made inverse modelling practical: fitting models to data rather than just predicting spectra. I've since added absorption from multiple line species and continuum opacity, and presented it as a coupled atmosphere–exosphere model at NASA's Earth &amp; Planetary Cloud Workshop.</p>
         </div>
-        <div class="about-grid">
-            <div class="about-aside">
-                <figure class="about-portrait">
-                    <img src="static/portrait.jpg" width="600" height="600"
-                         alt="Rishabh Garg" loading="lazy" decoding="async">
-                    <figcaption>Rishabh Garg</figcaption>
-                </figure>
-                <div class="about-readouts" id="about-readouts">
-                <div class="readout" data-idx="01">
-                    <div class="readout-label">Current Position</div>
-                    <div class="readout-name">Caltech</div>
-                    <div class="readout-sub">Astrophysics Researcher</div>
-                </div>
-                <div class="readout" data-idx="02">
-                    <div class="readout-label">Competition</div>
-                    <div class="readout-name">CERN Beamline for Schools</div>
-                    <div class="readout-sub">Team Captain &amp; Shortlisted Winner</div>
-                </div>
-                <div class="readout" data-idx="03">
-                    <div class="readout-label">Publication</div>
-                    <div class="readout-name">Monthly Notices of the Royal Astronomical Society</div>
-                    <div class="readout-sub">Exomoon Research (2025)</div>
-                </div>
-                <div class="readout" data-idx="04">
-                    <div class="readout-label">Reviewer</div>
-                    <div class="readout-name">JOSS</div>
-                    <div class="readout-sub">Journal of Open Source Software</div>
-                </div>
-                </div>
-            </div>
-            <div class="about-body" id="about-body">
-                <p>I study at the <strong>California Institute of Technology (Caltech)</strong>, with a deep passion for the interwoven fields of physics, mathematics, and computer science. I am fascinated by the fundamental laws that govern our universe and the mathematical structures beneath them, and I enjoy leveraging programming to solve complex problems, model intricate systems, and analyze data at scale.</p>
-                <p>My goal is to pursue a career that allows me to combine these two fields to push the boundaries of scientific research and technological innovation. Currently, I am involved in <strong>astrophysics research at Caltech</strong>, where I apply computational techniques to study exoplanetary atmospheres. I am also a reviewer for the <strong>Journal of Open Source Software</strong>, contributing to the open-source community by evaluating scientific software tools.</p>
-                <p>Outside of academics, I find balance through running and video production.</p>
-            </div>
-        </div>
-    </section>
+        <figure>
+          <img src="static/C_UV_08.png" width="720" height="360" alt="PROMETHEUS model output across ultraviolet wavelengths." loading="lazy" decoding="async">
+          <figcaption><b>Figure 4.</b> Ultraviolet model output from PROMETHEUS.</figcaption>
+        </figure>
+      </li>
 
-    <div class="divider" aria-hidden="true">
-        <span class="divider-label">∮ E · dA = q / ε₀</span>
-        <div class="spectrum"></div>
-    </div>
-
-    <!-- Skills -->
-    <section id="toolkit" class="section">
-        <div class="section-header">
-            <span class="section-num">SEC / 02</span>
-            <h2 class="section-title">Toolkit</h2>
-            <div class="section-line"></div>
+      <li class="entry">
+        <div class="when">2025<em>Top 50 of 508</em></div>
+        <div class="text">
+          <h3>CERN Beamline for Schools</h3>
+          <p class="where">Team captain, Portola High School Physics Club</p>
+          <p>Our proposal studied how relativistic electron beams scatter through apertures of different symmetry, with the aim of better beam collimation. I simulated the setup in Geant4 to examine aperture symmetry and beam divergence. CERN ranked it in the top 50 of 508 proposals from 72 countries. <a href="https://beamlineforschools.cern/wp-content/uploads/2025/12/BL4S_all-winners_2025.pdf">Winners list (PDF)</a></p>
         </div>
-        <div class="skills-layout" id="skills-layout">
-            <div class="skill-panel">
-                <div class="skill-panel-label">Physics &amp; Mathematics</div>
-                <ul class="skill-list">
-                    <li>Mathematical Modelling</li>
-                    <li>Numerical Methods</li>
-                    <li>Bayesian Inference / MCMC</li>
-                    <li>High Energy Particle Physics</li>
-                    <li>Network &amp; Graph Analysis</li>
-                    <li>Scientific Computing</li>
-                    <li>Radiative Transfer</li>
-                </ul>
-            </div>
-            <div class="skill-panel">
-                <div class="skill-panel-label">Programming</div>
-                <ul class="skill-list">
-                    <li>Python</li>
-                    <li>C++</li>
-                    <li>LaTeX</li>
-                    <li>Go</li>
-                    <li>Java</li>
-                </ul>
-            </div>
-            <div class="skill-panel">
-                <div class="skill-panel-label">Tools &amp; Technologies</div>
-                <ul class="skill-list">
-                    <li>Git / GitHub</li>
-                    <li>Linux (Debian, Ubuntu)</li>
-                    <li>NumPy / SciPy</li>
-                    <li>matplotlib</li>
-                    <li>ROOT (CERN)</li>
-                    <li>Geant4 (CERN)</li>
-                    <li>Claude Code</li>
-                    <li>Perplexity Computer</li>
-                </ul>
-            </div>
-        </div>
-    </section>
+        <figure>
+          <img src="static/setup2.png" width="1200" height="716" alt="Diagram of the proposed beamline experimental setup." loading="lazy" decoding="async">
+          <figcaption><b>Figure 5.</b> Proposed experimental setup on the beamline.</figcaption>
+        </figure>
+      </li>
 
-    <div class="divider" aria-hidden="true">
-        <span class="divider-label">e^iπ + 1 = 0</span>
-        <div class="spectrum"></div>
-    </div>
-
-    <!-- Publications -->
-    <section id="publications" class="section">
-        <div class="section-header">
-            <span class="section-num">SEC / 03</span>
-            <h2 class="section-title">Publications</h2>
-            <div class="section-line"></div>
+      <li class="entry">
+        <div class="when">2024–25<em>Published</em></div>
+        <div class="text">
+          <h3>The structure of terms of service</h3>
+          <p class="where">Crowd Dynamics Lab, UIUC, with Hari Sundaram</p>
+          <p>Built a pipeline that scrapes the terms of service of major platforms, turns their cross-referencing sub-policies into networks, and measures how hard they are to follow. The goal is to show users what they are actually agreeing to. <a href="#pub-garg2025">Paper [1]</a> and <a href="https://github.com/rgphys/ToS-Complexity">code</a>.</p>
         </div>
-        <div class="pubs">
-        <article class="pub">
-            <div class="pub-venue">
-                <span>IEEE MIT Undergraduate Research Technology Conference</span>
-                <span class="pub-year">2025</span>
-                <span class="pub-year">First author</span>
-            </div>
-            <h3 class="pub-title">Measuring the Complexity of Sub-Policies in Online Terms of Service Networks</h3>
-            <p class="pub-authors"><span class="self">Garg, R.</span>, Huang, Z., &amp; Sundaram, H.</p>
-            <p class="pub-cite"><em>2025 IEEE MIT Undergraduate Research Technology Conference (URTC)</em>, Cambridge, MA, USA, pp.&nbsp;1–5.</p>
-            <div class="pub-actions">
-                <a class="pub-btn" href="https://doi.org/10.1109/URTC68753.2025.11533052" target="_blank" rel="noopener noreferrer">DOI: 10.1109/URTC68753.2025.11533052 →</a>
-                <a class="pub-btn" href="https://github.com/rgphys/ToS-Complexity" target="_blank" rel="noopener noreferrer">Code ↗</a>
-                <button class="pub-btn pub-btn--copy" type="button" data-bibtex-for="bibtex-garg2025">Copy BibTeX</button>
-            </div>
-            <details class="pub-bibtex">
-                <summary>BibTeX</summary>
-<pre id="bibtex-garg2025">@inproceedings{garg2025measuring,
+        <figure>
+          <img src="static/Reddit.png" width="480" height="237" alt="Network graph of how sections of Reddit's terms of service reference each other." loading="lazy" decoding="async">
+          <figcaption><b>Figure 6.</b> Reddit's terms of service as a network of linked policies.</figcaption>
+        </figure>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="publications" aria-labelledby="pubs-h">
+    <h2 id="pubs-h">Publications</h2>
+    <ol class="refs">
+      <li id="pub-garg2025">
+        <p class="title">Measuring the complexity of sub-policies in online terms of service networks</p>
+        <p class="authors"><b>Garg, R.</b>, Huang, Z., &amp; Sundaram, H.</p>
+        <p class="venue"><i>2025 IEEE MIT Undergraduate Research Technology Conference (URTC)</i>, Cambridge, MA, pp.&nbsp;1–5. First author.</p>
+        <div class="actions">
+          <a href="https://doi.org/10.1109/URTC68753.2025.11533052">doi:10.1109/URTC68753.2025.11533052</a>
+          <a href="https://github.com/rgphys/ToS-Complexity">Code</a>
+          <button type="button" class="copy" data-bibtex-for="bib-garg2025">Copy BibTeX</button>
+        </div>
+        <details>
+          <summary>Show BibTeX</summary>
+<pre id="bib-garg2025">@inproceedings{garg2025measuring,
   author    = {Garg, Rishabh and Huang, Ziheng and Sundaram, Hari},
   title     = {Measuring the Complexity of Sub-Policies in Online
                Terms of Service Networks},
@@ -1313,25 +459,20 @@
   year      = {2025},
   doi       = {10.1109/URTC68753.2025.11533052}
 }</pre>
-            </details>
-        </article>
-        <article class="pub">
-            <div class="pub-venue">
-                <span>Monthly Notices of the Royal Astronomical Society</span>
-                <span class="pub-year">2025</span>
-                <span class="pub-year">Peer-reviewed</span>
-            </div>
-            <h3 class="pub-title">Volcanic satellites tidally venting Na, K, and SO<sub>2</sub> in optical and infrared light</h3>
-            <p class="pub-authors">Oza, A.&nbsp;V., Gebek, A., Meyer zu Westram, M., Tokadjian, A., Piro, A.&nbsp;L., Hu, R., Unni, A., Chari, R., Bello-Arufe, A., Schmidt, C.&nbsp;A., Louca, A.&nbsp;J., Miguel, Y., Estrela, R., Yang, J., Damiano, M., Hasegawa, Y., Welbanks, L., Powell, D., <span class="self">Garg, R.</span>, Gupta, P., Yung, Y.&nbsp;L., &amp; Lopes, R.&nbsp;M.&nbsp;C.</p>
-            <p class="pub-cite"><em>Monthly Notices of the Royal Astronomical Society</em>, <strong>546</strong>(1), staf1526.</p>
-            <div class="pub-actions">
-                <a class="pub-btn" href="https://doi.org/10.1093/mnras/staf1526" target="_blank" rel="noopener noreferrer">DOI: 10.1093/mnras/staf1526 →</a>
-                <a class="pub-btn" href="https://github.com/rgphys/Prometheus" target="_blank" rel="noopener noreferrer">Code ↗</a>
-                <button class="pub-btn pub-btn--copy" type="button" data-bibtex-for="bibtex-oza2025">Copy BibTeX</button>
-            </div>
-            <details class="pub-bibtex">
-                <summary>BibTeX</summary>
-<pre id="bibtex-oza2025">@article{oza2025volcanic,
+        </details>
+      </li>
+      <li id="pub-oza2025">
+        <p class="title">Volcanic satellites tidally venting Na, K, and SO<sub>2</sub> in optical and infrared light</p>
+        <p class="authors">Oza, A.&nbsp;V., Gebek, A., Meyer zu Westram, M., Tokadjian, A., Piro, A.&nbsp;L., Hu, R., Unni, A., Chari, R., Bello-Arufe, A., Schmidt, C.&nbsp;A., Louca, A.&nbsp;J., Miguel, Y., Estrela, R., Yang, J., Damiano, M., Hasegawa, Y., Welbanks, L., Powell, D., <b>Garg, R.</b>, Gupta, P., Yung, Y.&nbsp;L., &amp; Lopes, R.&nbsp;M.&nbsp;C.</p>
+        <p class="venue"><i>Monthly Notices of the Royal Astronomical Society</i>, 546(1), staf1526 (2025).</p>
+        <div class="actions">
+          <a href="https://doi.org/10.1093/mnras/staf1526">doi:10.1093/mnras/staf1526</a>
+          <a href="https://github.com/rgphys/Prometheus">Code</a>
+          <button type="button" class="copy" data-bibtex-for="bib-oza2025">Copy BibTeX</button>
+        </div>
+        <details>
+          <summary>Show BibTeX</summary>
+<pre id="bib-oza2025">@article{oza2025volcanic,
   author  = {Oza, Apurva V. and Gebek, Andrea and Meyer zu Westram, Moritz
              and Tokadjian, Armen and Piro, Anthony L. and Hu, Renyu
              and Unni, Athira and Chari, Raghav and Bello-Arufe, Aaron
@@ -1349,526 +490,210 @@
   year    = {2025},
   doi     = {10.1093/mnras/staf1526}
 }</pre>
-            </details>
-        </article>
-        </div>
-    </section>
+        </details>
+      </li>
+    </ol>
+    <p class="also">Talks and posters: <i>Atmosphere–exosphere modeling with Prometheus</i>, Garg &amp; Oza, NASA Earth &amp; Planetary Cloud Workshop (2026). <i>Political polarity in US colleges</i>, Mui et&nbsp;al. incl. Garg, poster at IEEE MIT URTC (2023).</p>
+    <p class="also">In preparation: <i>Quartz meteors in planetary and exoplanetary atmospheres</i>, Oza, Garg, et&nbsp;al.</p>
+  </section>
 
-    <div class="divider" aria-hidden="true">
-        <span class="divider-label">∇ · B = 0</span>
-        <div class="spectrum"></div>
+  <section class="wrap" id="software" aria-labelledby="sw-h">
+    <h2 id="sw-h">Software and service</h2>
+    <div class="two">
+      <div>
+        <h3>Code</h3>
+        <ul class="plain">
+          <li><a href="https://github.com/rgphys/Prometheus">PROMETHEUS</a><span class="small">Radiative transfer for exoplanet and exomoon atmospheres, vectorized with NumPy and Numba.</span></li>
+          <li><a href="https://github.com/rgphys/ToS-Complexity">ToS-Complexity</a><span class="small">Scraping and network analysis of terms-of-service documents.</span></li>
+          <li>A Python library for computing flux in higher-dimensional systems<span class="small">Published as open source.</span></li>
+          <li>Smaller tools<span class="small">Audio utilities, a pixel-recolouring tool, and firmware for a MIDI macro pad. All on <a href="https://github.com/rgphys?tab=repositories">GitHub</a>.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Reviewing</h3>
+        <p>I review software papers for the <a href="https://joss.theoj.org/">Journal of Open Source Software</a>, including TMMax, a package for modelling light passing through layered materials. Reviewing means installing the code, running its tests and examples, and checking that the documentation lets a stranger actually use it.</p>
+        <h3 style="margin-top:2rem">Tools I use most</h3>
+        <p>Python (NumPy, SciPy, Numba, matplotlib), C++, Java, C#, Go, R, MATLAB and JavaScript; Geant4 and ROOT; LaTeX, Git and Linux. Methods: Monte Carlo and MCMC, radiative transfer, statistical analysis, parallel computing.</p>
+      </div>
     </div>
+  </section>
 
-    <!-- Projects / Observation log -->
-    <section id="log" class="section">
-        <div class="section-header">
-            <span class="section-num">SEC / 04</span>
-            <h2 class="section-title">Research Log</h2>
-            <div class="section-line"></div>
-        </div>
-        <div class="log-head" aria-hidden="true">
-            <span>Entry</span><span>Figure</span><span>Subject / Notes</span><span>Year</span><span></span>
-        </div>
-        <div class="projects-list" id="projects-list">
-            <a href="https://beamlineforschools.cern/wp-content/uploads/2025/12/BL4S_all-winners_2025.pdf" target="_blank" rel="noopener noreferrer" class="project-item">
-                <span class="project-num">001</span>
-                <div class="project-thumb"><img src="static/setup2.png" width="1200" height="716" alt="CERN Beamline experimental setup for relativistic electron particle beam research" loading="lazy" decoding="async"></div>
-                <div class="project-body">
-                    <div class="project-tag">Particle Physics · CERN</div>
-                    <h3 class="project-title">Beamline For Schools Proposal</h3>
-                    <p class="project-desc">Team captain for a research proposal to the CERN BL4S competition, shortlisted as a winning proposal. Explores relativistic electron particle beam cross sections to improve high-accuracy beam collimation techniques.</p>
-                </div>
-                <div class="project-meta">
-                    <span>2025</span>
-                    <span class="project-status">Shortlisted</span>
-                </div>
-                <span class="project-arrow">-&gt;</span>
-            </a>
-            <a href="https://academic.oup.com/mnras/advance-article/doi/10.1093/mnras/staf1526/8263929" target="_blank" rel="noopener noreferrer" class="project-item">
-                <span class="project-num">002</span>
-                <div class="project-thumb"><img src="static/combined_mcmc_prometheus_models-1.png" width="720" height="241" alt="MCMC simulation results showing sodium signatures in exomoon atmospheres around WASP-39b" loading="lazy" decoding="async"></div>
-                <div class="project-body">
-                    <div class="project-tag">Astrophysics · Caltech · MNRAS</div>
-                    <h3 class="project-title">Caltech Exomoon Research</h3>
-                    <p class="project-desc">Collaborated with Dr. Apurva Oza to simulate exomoons around gas giant exoplanets. Published in Monthly Notices of the Royal Astronomical Society with analysis of sodium signatures around WASP-39b — see <span class="project-xref">Publications, SEC / 03</span>.</p>
-                </div>
-                <div class="project-meta">
-                    <span>2025</span>
-                    <span class="project-status">Published</span>
-                </div>
-                <span class="project-arrow">-&gt;</span>
-            </a>
-            <a href="https://github.com/rgphys/Prometheus" target="_blank" rel="noopener noreferrer" class="project-item">
-                <span class="project-num">003</span>
-                <div class="project-thumb"><img src="static/C_UV_08.png" width="720" height="360" alt="Radiative transfer model visualization showing ultraviolet wavelength analysis for exoplanet atmospheres" loading="lazy" decoding="async"></div>
-                <div class="project-body">
-                    <div class="project-tag">Astrophysics · Caltech</div>
-                    <h3 class="project-title">PROMETHEUS: Radiative Transfer Optimization</h3>
-                    <p class="project-desc">Vectorized the radiative transfer software PROMETHEUS for improved performance and scalability, enabling inverse modeling of complex astrophysical scenarios.</p>
-                </div>
-                <div class="project-meta">
-                    <span>2024</span>
-                    <span class="project-status">Ongoing</span>
-                </div>
-                <span class="project-arrow">-&gt;</span>
-            </a>
-            <a href="https://github.com/rgphys/ToS-Complexity" target="_blank" rel="noopener noreferrer" class="project-item">
-                <span class="project-num">004</span>
-                <div class="project-thumb"><img src="static/Reddit.png" width="480" height="237" alt="Network analysis visualization of Reddit's terms of service document structure and complexity" loading="lazy" decoding="async"></div>
-                <div class="project-body">
-                    <div class="project-tag">Network Analysis · UIUC</div>
-                    <h3 class="project-title">Crowd Dynamics Lab Research</h3>
-                    <p class="project-desc">Network analysis of terms of service of major online platforms at UIUC. Novel algorithms to parse, analyze, and visualize complex legal text in order to enhance user transparency and rights understanding. Published as first author at the IEEE MIT Undergraduate Research Technology Conference — see <span class="project-xref">Publications, SEC / 03</span>.</p>
-                </div>
-                <div class="project-meta">
-                    <span>2024–25</span>
-                    <span class="project-status">Published</span>
-                </div>
-                <span class="project-arrow">-&gt;</span>
-            </a>
-            <a href="https://github.com/rgphys?tab=repositories" target="_blank" rel="noopener noreferrer" class="project-item">
-                <span class="project-num">005</span>
-                <div class="project-thumb is-empty"></div>
-                <div class="project-body">
-                    <div class="project-tag">Software Development · GitHub</div>
-                    <h3 class="project-title">Python Projects Collection</h3>
-                    <p class="project-desc">A curated collection of Python work, including small scripts to complex applications. Demonstrates proficiency in data structures, algorithms, and scientific programming.</p>
-                </div>
-                <div class="project-meta">
-                    <span>—</span>
-                    <span class="project-status">Ongoing</span>
-                </div>
-                <span class="project-arrow">-&gt;</span>
-            </a>
-        </div>
-    </section>
+  <section class="wrap contact" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Contact</h2>
+    <p class="big">If you're working on exoplanets, scientific software, or anything that needs a fast model, I'd like to hear about it.</p>
+    <ul>
+      <li><a href="mailto:rgarg@rishabhgarg.dev">rgarg@rishabhgarg.dev</a></li>
+      <li><a href="https://github.com/rgphys">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/rishabh-garg-34a5a51b7/">LinkedIn</a></li>
+      <li><a href="static/Resume.pdf">CV (PDF)</a></li>
+    </ul>
+  </section>
+</main>
 
-    <div class="divider" aria-hidden="true">
-        <span class="divider-label">Na I · D₂ · 589.0 nm</span>
-        <div class="spectrum spectrum--lines"></div>
-    </div>
+<footer class="wrap">© 2026 Rishabh Garg. Figure 1 is computed live in your browser.</footer>
 
-    <!-- Contact -->
-    <section id="contact" class="section">
-        <div class="section-header">
-            <span class="section-num">SEC / 05</span>
-            <h2 class="section-title">Contact</h2>
-            <div class="section-line"></div>
-        </div>
-        <div class="contact-layout">
-            <div class="contact-intro" id="contact-intro">Interested in collaborating on research or a project? I'd love to <em>hear from you.</em></div>
-            <div class="contact-links" id="contact-links">
-                <a href="mailto:rgarg@rishabhgarg.dev" class="contact-link-item">
-                    <span class="contact-link-label">Email</span>
-                    <span class="contact-link-value">rgarg@rishabhgarg.dev</span>
-                    <span class="contact-link-arrow">-&gt;</span>
-                </a>
-                <a href="https://github.com/rgphys" target="_blank" rel="noopener noreferrer" class="contact-link-item">
-                    <span class="contact-link-label">GitHub</span>
-                    <span class="contact-link-value">rgphys</span>
-                    <span class="contact-link-arrow">-&gt;</span>
-                </a>
-                <a href="https://www.linkedin.com/in/rishabh-garg-34a5a51b7/" target="_blank" rel="noopener noreferrer" class="contact-link-item">
-                    <span class="contact-link-label">LinkedIn</span>
-                    <span class="contact-link-value">Rishabh Garg</span>
-                    <span class="contact-link-arrow">-&gt;</span>
-                </a>
-                <a href="static/Resume.pdf" target="_blank" rel="noopener noreferrer" class="contact-link-item">
-                    <span class="contact-link-label">Résumé</span>
-                    <span class="contact-link-value">Resume.pdf</span>
-                    <span class="contact-link-arrow">-&gt;</span>
-                </a>
-            </div>
-        </div>
-    </section>
+<script>
+/* ── Figure 1: transit of a planet + moon with a live light curve ──────────
+   Brightness is integrated numerically over a limb-darkened stellar disk
+   (quadratic law), so the union of planet and moon is handled exactly
+   when the two overlap on the disk. */
+(function () {
+  const svg = document.getElementById('transit-svg');
+  if (!svg) return;
+  const N = 600;                    // time samples
+  const RS = 150, CX = 500, CY = 170;  // star in SVG units
+  const rp = 0.14, rm = 0.05;          // radii in stellar radii
+  const b = 0.28;                       // impact parameter
+  const am = 0.33, inc = 0.07;          // moon orbit (sky-projected)
+  const xSpan = 1.75;                   // planet x from -xSpan to +xSpan
+  const moonTurns = 1.6, moonPhase = 0.9;
+  const u1 = 0.42, u2 = 0.22;
+  const G = 360;                        // grid cells across the stellar diameter
+  const cell = 2 / G;
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-inner">
-            <p id="footer-copyright">© 2026 Rishabh Garg</p>
-            <p class="footer-coords">34.1377° N · 118.1253° W</p>
-            <p id="footer-tagline">Physics · Mathematics · Computation · Pasadena, CA</p>
-        </div>
-    </footer>
+  function pos(i) {
+    const s = i / (N - 1);
+    const xp = -xSpan + 2 * xSpan * s, yp = b;
+    const th = moonPhase + 2 * Math.PI * moonTurns * s;
+    return { xp, yp, xm: xp + am * Math.cos(th), ym: yp + inc * Math.sin(th), front: Math.sin(th) < 0 };
+  }
+  function I(x, y) {
+    const r2 = x * x + y * y; if (r2 >= 1) return 0;
+    const m = 1 - Math.sqrt(1 - r2);
+    return 1 - u1 * m - u2 * m * m;
+  }
+  let total = 0;
+  for (let i = 0; i < G; i++) for (let j = 0; j < G; j++)
+    total += I(-1 + (i + .5) * cell, -1 + (j + .5) * cell);
 
-    <script>
-        // ── Gravity-well particle field ──────────────────────────────────
-        // Particles orbit a slow-moving central mass; the cursor acts as a
-        // second gravity well. Falls back to a static star field when
-        // prefers-reduced-motion is set.
-        (function () {
-            const canvas = document.getElementById('fieldCanvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-            let W = 0, H = 0, particles = [];
-            const mouse = { x: -9999, y: -9999, active: false };
-
-            function resize(force) {
-                const w = canvas.offsetWidth;
-                const h = canvas.offsetHeight;
-
-                // Mobile browsers fire resize continuously as the URL bar
-                // hides and shows. Re-seeding the field on each of those
-                // throws away every orbit, so ignore small height-only drift.
-                if (!force && w === W && Math.abs(h - H) < 120) return;
-
-                W = w; H = h;
-
-                // Back the canvas at device resolution, then work in CSS
-                // pixels — without this the field renders at 1x and upscales.
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                canvas.width = Math.round(W * dpr);
-                canvas.height = Math.round(H * dpr);
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-                init();
-            }
-
-            function init() {
-                particles = [];
-                const n = Math.min(Math.floor((W * H) / 9000), 240);
-                for (let i = 0; i < n; i++) {
-                    particles.push({
-                        x: Math.random() * W,
-                        y: Math.random() * H,
-                        vx: (Math.random() - 0.5) * 0.35,
-                        vy: (Math.random() - 0.5) * 0.35,
-                        r: Math.random() * 1.4 + 0.3,
-                        hue: Math.random() < 0.12 ? 'sodium' : (Math.random() < 0.08 ? 'plasma' : 'white'),
-                        tw: Math.random() * Math.PI * 2,
-                        twSpeed: Math.random() * 0.015 + 0.004
-                    });
-                }
-            }
-
-            function colorFor(p, alpha) {
-                if (p.hue === 'sodium') return `rgba(255,180,84,${alpha})`;
-                if (p.hue === 'plasma') return `rgba(110,227,255,${alpha})`;
-                return `rgba(205,214,228,${alpha})`;
-            }
-
-            function drawStatic() {
-                ctx.clearRect(0, 0, W, H);
-                particles.forEach(p => {
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fillStyle = colorFor(p, 0.55);
-                    ctx.fill();
-                });
-            }
-
-            let t = 0;
-            function frame() {
-                t += 1;
-                // Slow central mass drifting in a Lissajous path
-                const cx = W * 0.62 + Math.sin(t * 0.0021) * W * 0.16;
-                const cy = H * 0.45 + Math.cos(t * 0.0017) * H * 0.18;
-
-                // Fade previous frame slightly → motion trails
-                ctx.fillStyle = 'rgba(5,8,16,0.32)';
-                ctx.fillRect(0, 0, W, H);
-
-                // Central mass glow
-                const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, 60);
-                g.addColorStop(0, 'rgba(255,180,84,0.16)');
-                g.addColorStop(1, 'rgba(255,180,84,0)');
-                ctx.fillStyle = g;
-                ctx.fillRect(cx - 60, cy - 60, 120, 120);
-                ctx.beginPath();
-                ctx.arc(cx, cy, 2.4, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(255,180,84,0.9)';
-                ctx.fill();
-
-                particles.forEach(p => {
-                    // Central attractor
-                    let dx = cx - p.x, dy = cy - p.y;
-                    let d2 = dx * dx + dy * dy;
-                    let d = Math.sqrt(d2) || 1;
-                    if (d > 26) {
-                        const f = 14 / d2;
-                        p.vx += (dx / d) * f * d;
-                        p.vy += (dy / d) * f * d;
-                    }
-                    // Cursor gravity well
-                    if (mouse.active) {
-                        dx = mouse.x - p.x; dy = mouse.y - p.y;
-                        d2 = dx * dx + dy * dy;
-                        d = Math.sqrt(d2) || 1;
-                        if (d < 220 && d > 18) {
-                            const f = 30 / d2;
-                            p.vx += (dx / d) * f * d;
-                            p.vy += (dy / d) * f * d;
-                        }
-                    }
-                    // Damping keeps orbits stable
-                    p.vx *= 0.985; p.vy *= 0.985;
-                    p.x += p.vx; p.y += p.vy;
-
-                    // Soft wrap
-                    if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10;
-                    if (p.y < -10) p.y = H + 10; if (p.y > H + 10) p.y = -10;
-
-                    p.tw += p.twSpeed;
-                    const alpha = 0.35 + 0.4 * Math.abs(Math.sin(p.tw));
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fillStyle = colorFor(p, alpha);
-                    ctx.fill();
-                });
-
-                rafId = requestAnimationFrame(frame);
-            }
-
-            // ── Run only while the hero is actually on screen ─────────────
-            // Previously this loop ran at 60fps for the lifetime of the page,
-            // including scrolled past and in a background tab.
-            let rafId = null, onScreen = true;
-
-            function start() {
-                if (rafId === null) rafId = requestAnimationFrame(frame);
-            }
-            function stop() {
-                if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
-            }
-            function sync() {
-                if (onScreen && !document.hidden) start(); else stop();
-            }
-
-            resize(true);
-
-            let resizeTimer;
-            window.addEventListener('resize', () => {
-                clearTimeout(resizeTimer);
-                resizeTimer = setTimeout(() => {
-                    resize(false);
-                    if (reduceMotion) drawStatic();
-                }, 150);
-            });
-
-            if (reduceMotion) {
-                drawStatic();
-                return;
-            }
-
-            const hero = canvas.parentElement;
-            hero.addEventListener('pointermove', e => {
-                const rect = canvas.getBoundingClientRect();
-                mouse.x = e.clientX - rect.left;
-                mouse.y = e.clientY - rect.top;
-                mouse.active = true;
-            });
-            hero.addEventListener('pointerleave', () => { mouse.active = false; });
-
-            ctx.fillStyle = '#050810';
-            ctx.fillRect(0, 0, W, H);
-
-            new IntersectionObserver(entries => {
-                onScreen = entries[0].isIntersecting;
-                sync();
-            }, { threshold: 0 }).observe(hero);
-
-            document.addEventListener('visibilitychange', sync);
-
-            sync();
-        })();
-
-        // ── Mobile nav hamburger ─────────────────────────────────────────
-        (function () {
-            const btn = document.getElementById('nav-hamburger');
-            const overlay = document.getElementById('nav-overlay');
-            if (!btn || !overlay) return;
-
-            const links = () => Array.from(overlay.querySelectorAll('.nav-overlay-link'));
-            let isOpen = false;
-
-            function toggle(open) {
-                if (open === isOpen) return;
-                isOpen = open;
-                btn.classList.toggle('open', open);
-                overlay.classList.toggle('open', open);
-                btn.setAttribute('aria-expanded', String(open));
-                document.body.style.overflow = open ? 'hidden' : '';
-
-                // The overlay declares aria-modal, so focus has to actually
-                // move into it and come back out again on close.
-                if (open) links()[0]?.focus();
-                else btn.focus();
-            }
-
-            btn.addEventListener('click', () => toggle(!isOpen));
-
-            links().forEach(link => {
-                link.addEventListener('click', () => toggle(false));
-            });
-
-            // Rotating a tablet past the breakpoint while the menu is open
-            // would otherwise leave it covering the page with body scroll
-            // still locked. Must match the CSS breakpoint below.
-            const wide = window.matchMedia('(min-width: 769px)');
-            const onBreakpoint = e => { if (e.matches) toggle(false); };
-            wide.addEventListener
-                ? wide.addEventListener('change', onBreakpoint)
-                : wide.addListener(onBreakpoint);
-
-            document.addEventListener('keydown', e => {
-                if (e.key === 'Escape' && isOpen) { toggle(false); return; }
-                if (e.key !== 'Tab' || !isOpen) return;
-
-                // Keep Tab inside the overlay while it is the active dialog.
-                const items = links();
-                if (!items.length) return;
-                const first = items[0], last = items[items.length - 1];
-
-                if (e.shiftKey && document.activeElement === first) {
-                    e.preventDefault(); last.focus();
-                } else if (!e.shiftKey && document.activeElement === last) {
-                    e.preventDefault(); first.focus();
-                }
-            });
-        })();
-
-        // ── Scroll reveal ────────────────────────────────────────────────
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-        }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
-        document.querySelectorAll('.section').forEach(s => observer.observe(s));
-
-        // ── Copy BibTeX ──────────────────────────────────────────────────
-        // The <details> block below each button holds the same text, so this
-        // is an enhancement rather than the only way to get the citation.
-        document.querySelectorAll('[data-bibtex-for]').forEach(btn => {
-            btn.addEventListener('click', async () => {
-                const src = document.getElementById(btn.dataset.bibtexFor);
-                if (!src) return;
-                const label = btn.textContent;
-                try {
-                    await navigator.clipboard.writeText(src.textContent.trim());
-                    btn.textContent = 'Copied ✓';
-                } catch {
-                    // Clipboard is blocked on insecure origins and by some
-                    // permission policies — reveal the text instead.
-                    src.closest('details').open = true;
-                    btn.textContent = 'Select below';
-                }
-                btn.dataset.copied = 'true';
-                setTimeout(() => {
-                    btn.textContent = label;
-                    delete btn.dataset.copied;
-                }, 2000);
-            });
-        });
-    </script>
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Person",
-          "@id": "https://rishabhgarg.dev/#person",
-          "name": "Rishabh Garg",
-          "url": "https://rishabhgarg.dev",
-          "image": "https://rishabhgarg.dev/static/og-card.jpg",
-          "jobTitle": "Researcher and Developer",
-          "affiliation": {
-            "@type": "CollegeOrUniversity",
-            "name": "California Institute of Technology",
-            "url": "https://caltech.edu"
-          },
-          "alumniOf": {
-            "@type": "HighSchool",
-            "name": "Portola High School",
-            "url": "https://www.iusd.org/domain/2015"
-          },
-          "knowsAbout": [
-            "Physics",
-            "Mathematics",
-            "Mathematical Modelling",
-            "Computer Science",
-            "Astrophysics",
-            "Particle Physics",
-            "Scientific Computing",
-            "Numerical Methods",
-            "Python",
-            "Data Analysis"
-          ],
-          "worksFor": {
-            "@type": "CollegeOrUniversity",
-            "name": "California Institute of Technology",
-            "url": "https://caltech.edu"
-          },
-          "sameAs": [
-            "https://github.com/rgphys",
-            "https://www.linkedin.com/in/rishabh-garg-34a5a51b7/"
-          ],
-          "email": "rgarg@rishabhgarg.dev",
-          "description": "Student researcher working across physics, mathematics, and computation. Published in Monthly Notices of the Royal Astronomical Society.",
-          "knowsLanguage": ["English"]
-        },
-        {
-          "@type": "ScholarlyArticle",
-          "@id": "https://doi.org/10.1109/URTC68753.2025.11533052",
-          "headline": "Measuring the Complexity of Sub-Policies in Online Terms of Service Networks",
-          "name": "Measuring the Complexity of Sub-Policies in Online Terms of Service Networks",
-          "datePublished": "2025-10-10",
-          "sameAs": "https://doi.org/10.1109/URTC68753.2025.11533052",
-          "publisher": { "@type": "Organization", "name": "IEEE" },
-          "isPartOf": {
-            "@type": "PublicationEvent",
-            "name": "2025 IEEE MIT Undergraduate Research Technology Conference (URTC)",
-            "location": "Cambridge, MA, USA"
-          },
-          "pagination": "1-5",
-          "author": [
-            { "@id": "https://rishabhgarg.dev/#person" },
-            { "@type": "Person", "name": "Ziheng Huang" },
-            { "@type": "Person", "name": "Hari Sundaram" }
-          ]
-        },
-        {
-          "@type": "ScholarlyArticle",
-          "@id": "https://doi.org/10.1093/mnras/staf1526",
-          "headline": "Volcanic satellites tidally venting Na, K, and SO2 in optical and infrared light",
-          "name": "Volcanic satellites tidally venting Na, K, and SO2 in optical and infrared light",
-          "datePublished": "2025-09-25",
-          "sameAs": "https://doi.org/10.1093/mnras/staf1526",
-          "isPartOf": {
-            "@type": "Periodical",
-            "name": "Monthly Notices of the Royal Astronomical Society",
-            "issn": "1365-2966"
-          },
-          "volumeNumber": "546",
-          "issueNumber": "1",
-          "pagination": "staf1526",
-          "author": [
-            { "@type": "Person", "name": "Apurva V. Oza" },
-            { "@type": "Person", "name": "Andrea Gebek" },
-            { "@type": "Person", "name": "Moritz Meyer zu Westram" },
-            { "@type": "Person", "name": "Armen Tokadjian" },
-            { "@type": "Person", "name": "Anthony L. Piro" },
-            { "@type": "Person", "name": "Renyu Hu" },
-            { "@type": "Person", "name": "Athira Unni" },
-            { "@type": "Person", "name": "Raghav Chari" },
-            { "@type": "Person", "name": "Aaron Bello-Arufe" },
-            { "@type": "Person", "name": "Carl A. Schmidt" },
-            { "@type": "Person", "name": "Amy J. Louca" },
-            { "@type": "Person", "name": "Yamila Miguel" },
-            { "@type": "Person", "name": "Raissa Estrela" },
-            { "@type": "Person", "name": "Jeehyun Yang" },
-            { "@type": "Person", "name": "Mario Damiano" },
-            { "@type": "Person", "name": "Yasuhiro Hasegawa" },
-            { "@type": "Person", "name": "Luis Welbanks" },
-            { "@type": "Person", "name": "Diana Powell" },
-            { "@id": "https://rishabhgarg.dev/#person" },
-            { "@type": "Person", "name": "Pulkit Gupta" },
-            { "@type": "Person", "name": "Yuk L. Yung" },
-            { "@type": "Person", "name": "Rosaly M. C. Lopes" }
-          ]
-        }
-      ]
+  function blocked(p, withMoon) {
+    let sum = 0;
+    const x0 = Math.min(p.xp - rp, withMoon ? p.xm - rm : 9), x1 = Math.max(p.xp + rp, withMoon ? p.xm + rm : -9);
+    const y0 = Math.min(p.yp - rp, withMoon ? p.ym - rm : 9), y1 = Math.max(p.yp + rp, withMoon ? p.ym + rm : -9);
+    const i0 = Math.max(0, Math.floor((x0 + 1) / cell)), i1 = Math.min(G - 1, Math.ceil((x1 + 1) / cell));
+    const j0 = Math.max(0, Math.floor((y0 + 1) / cell)), j1 = Math.min(G - 1, Math.ceil((y1 + 1) / cell));
+    for (let i = i0; i <= i1; i++) {
+      const x = -1 + (i + .5) * cell;
+      for (let j = j0; j <= j1; j++) {
+        const y = -1 + (j + .5) * cell;
+        const inP = (x - p.xp) ** 2 + (y - p.yp) ** 2 < rp * rp;
+        const inM = withMoon && (x - p.xm) ** 2 + (y - p.ym) ** 2 < rm * rm;
+        if (inP || inM) sum += I(x, y);
+      }
     }
-    </script>
+    return sum / total;
+  }
+
+  const flux = new Float32Array(N), ref = new Float32Array(N), P = [];
+  let fmin = 1;
+  for (let i = 0; i < N; i++) {
+    const p = pos(i); P.push(p);
+    flux[i] = 1 - blocked(p, true);
+    ref[i] = 1 - blocked(p, false);
+    fmin = Math.min(fmin, flux[i]);
+  }
+  const lo = Math.floor((fmin - 0.002) * 400) / 400;   // round down to 0.0025
+  document.getElementById('ymin-label').textContent = lo.toFixed(3);
+  const PX0 = 60, PX1 = 960, PY0 = 370, PY1 = 536;
+  const X = i => PX0 + (PX1 - PX0) * i / (N - 1);
+  const Y = f => PY0 + (PY1 - PY0) * (1 - f) / (1 - lo);
+  const path = (arr, n) => { let d = ''; for (let i = 0; i < n; i++) d += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(arr[i]).toFixed(1); return d; };
+
+  document.getElementById('ref-path').setAttribute('d', path(ref, N));
+  const curve = document.getElementById('curve-path');
+  const planet = document.getElementById('planet');
+  const mFront = document.getElementById('moon-front'), mBack = document.getElementById('moon-back');
+  const cursor = document.getElementById('cursor'), dot = document.getElementById('cursor-dot');
+  const scrub = document.getElementById('scrub'), btn = document.getElementById('play');
+
+  function draw(i) {
+    const p = P[i];
+    planet.setAttribute('cx', CX + p.xp * RS); planet.setAttribute('cy', CY + p.yp * RS);
+    const on = p.front ? mFront : mBack, off = p.front ? mBack : mFront;
+    on.setAttribute('cx', CX + p.xm * RS); on.setAttribute('cy', CY + p.ym * RS);
+    off.setAttribute('visibility', 'hidden'); on.setAttribute('visibility', 'visible');
+    curve.setAttribute('d', path(flux, i + 1));
+    cursor.setAttribute('x1', X(i)); cursor.setAttribute('x2', X(i));
+    dot.setAttribute('cx', X(i)); dot.setAttribute('cy', Y(flux[i]));
+    scrub.value = i;
+  }
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, playing = !reduce, last = 0, raf = null, visible = true;
+  const STEP_MS = 1000 / 40;            // ~15 s per transit
+
+  function setPlaying(v) {
+    playing = v;
+    btn.textContent = v ? 'Pause' : 'Play';
+    btn.setAttribute('aria-pressed', String(v));
+    sync();
+  }
+  function tick(t) {
+    raf = null;
+    if (!playing || !visible) return;
+    if (t - last >= STEP_MS) { last = t; i = (i + 1) % N; if (i === 0) i = 0; draw(i); }
+    raf = requestAnimationFrame(tick);
+  }
+  function sync() { if (playing && visible && !document.hidden && raf === null) raf = requestAnimationFrame(tick); }
+
+  btn.addEventListener('click', () => { if (!playing && i >= N - 1) i = 0; setPlaying(!playing); });
+  scrub.addEventListener('input', () => { setPlaying(false); i = +scrub.value; draw(i); });
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; sync(); }).observe(svg);
+  document.addEventListener('visibilitychange', sync);
+
+  if (reduce) { i = Math.round(N * 0.5); draw(i); setPlaying(false); }
+  else { draw(0); setPlaying(true); }
+})();
+
+/* ── Copy BibTeX (the <details> below each entry is the no-JS fallback) ── */
+document.querySelectorAll('[data-bibtex-for]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const src = document.getElementById(btn.dataset.bibtexFor);
+    const label = btn.textContent;
+    try { await navigator.clipboard.writeText(src.textContent.trim()); btn.textContent = 'Copied'; }
+    catch { src.closest('details').open = true; btn.textContent = 'Select it below'; }
+    setTimeout(() => { btn.textContent = label; }, 2000);
+  });
+});
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://rishabhgarg.dev/#person",
+      "name": "Rishabh Garg",
+      "url": "https://rishabhgarg.dev",
+      "image": "https://rishabhgarg.dev/static/portrait.jpg",
+      "jobTitle": "Undergraduate researcher",
+      "affiliation": { "@type": "CollegeOrUniversity", "name": "California Institute of Technology", "url": "https://caltech.edu" },
+      "alumniOf": { "@type": "HighSchool", "name": "Portola High School" },
+      "knowsAbout": ["Physics", "Astrophysics", "Exoplanets", "Exomoons", "Radiative Transfer", "Monte Carlo Methods", "Scientific Computing", "Particle Physics", "Network Analysis", "Python"],
+      "sameAs": ["https://github.com/rgphys", "https://www.linkedin.com/in/rishabh-garg-34a5a51b7/"],
+      "email": "rgarg@rishabhgarg.dev",
+      "description": "Physics student at Caltech building computational tools to search for volcanic moons around exoplanets."
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.1109/URTC68753.2025.11533052",
+      "headline": "Measuring the Complexity of Sub-Policies in Online Terms of Service Networks",
+      "datePublished": "2025-10-10",
+      "publisher": { "@type": "Organization", "name": "IEEE" },
+      "author": [{ "@id": "https://rishabhgarg.dev/#person" }, { "@type": "Person", "name": "Ziheng Huang" }, { "@type": "Person", "name": "Hari Sundaram" }]
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.1093/mnras/staf1526",
+      "headline": "Volcanic satellites tidally venting Na, K, and SO2 in optical and infrared light",
+      "datePublished": "2025-09-25",
+      "isPartOf": { "@type": "Periodical", "name": "Monthly Notices of the Royal Astronomical Society", "issn": "1365-2966" },
+      "volumeNumber": "546",
+      "author": [{ "@type": "Person", "name": "Apurva V. Oza" }, { "@id": "https://rishabhgarg.dev/#person" }]
+    }
+  ]
+}
+</script>
 </body>
 </html>
