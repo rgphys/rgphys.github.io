@@ -38,6 +38,9 @@
   --link: #1e4f8f;
   --star-core: #ffe7a3;
   --star-limb: #e88a1a;
+  --deep-water: #0d1420;
+  --warm: #ff9a1f;
+  --cool: #3d8bff;
   --serif: 'Spectral', Georgia, 'Times New Roman', serif;
   --sans: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
   --measure: 38rem;
@@ -88,70 +91,57 @@ a:hover { text-decoration-thickness: 3px; color: var(--ink); }
 
 .wrap { max-width: var(--wide); margin: 0 auto; padding-left: 2rem; padding-right: 2rem; }
 
-/* ── top bar ─────────────────────────────────── */
+/* ── ripple-tank hero ─────────────────────────── */
+.tank {
+  position: relative;
+  background: var(--deep-water);
+  color: #eef2f6;
+  overflow: hidden;
+  min-height: min(56rem, 92vh);
+  display: flex; flex-direction: column;
+}
+.tank canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: crosshair; }
+.tank::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(13,20,32,.88) 0%, rgba(13,20,32,.55) 30%, transparent 55%); }
+.tank > .wrap { position: relative; z-index: 1; width: 100%; pointer-events: none; }
+.tank a, .tank button { pointer-events: auto; }
 .top {
   display: flex; justify-content: space-between; align-items: baseline;
   flex-wrap: wrap; gap: .5rem 2rem;
-  padding-top: 1.75rem; padding-bottom: 1.75rem;
+  padding-top: 1.75rem; padding-bottom: 1rem;
   font-family: var(--sans); font-size: .9375rem;
 }
-.top .me { color: var(--ink); text-decoration: none; font-weight: 500; }
+.top .me { color: #eef2f6; text-decoration: none; font-weight: 500; }
 .top ul { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; list-style: none; margin: 0; padding: 0; }
-.top ul a { color: var(--slate); text-decoration: none; }
-.top ul a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--sodium); }
-
-/* ── hero ────────────────────────────────────── */
-.hero { padding-top: clamp(2rem, 7vw, 5.5rem); }
-.hero h1 {
-  font-weight: 300;
-  font-size: clamp(3.4rem, 10.5vw, 8.25rem);
-  line-height: .92;
-  letter-spacing: -0.025em;
-  margin: 0 0 2rem;
-  font-variant-numeric: lining-nums;
-}
-.hero h1 span { display: block; font-style: italic; padding-left: .55em; }
+.top ul a { color: #b9c4cf; text-decoration: none; }
+.top ul a:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--warm); }
+.name-space { height: var(--name-h, 22rem); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hero-foot { margin-top: auto; padding-bottom: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem 3rem; }
 .lede {
-  max-width: 30rem;
-  font-size: clamp(1.3rem, 2.2vw, 1.55rem);
-  line-height: 1.45;
-  font-weight: 300;
-  margin: 0 0 1.5rem;
+  max-width: 31rem;
+  font-size: clamp(1.25rem, 2.1vw, 1.5rem);
+  line-height: 1.45; font-weight: 300;
+  margin: 0 0 1.25rem;
+  text-shadow: 0 1px 12px rgba(13,20,32,.9);
 }
 .hero-links { font-family: var(--sans); font-size: 1rem; display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin: 0; padding: 0; list-style: none; }
+.tank .hero-links a { color: #fff; text-decoration-color: var(--warm); }
+.tank-note { font-family: var(--sans); font-size: .875rem; color: #9fb0c0; max-width: 19rem; text-align: right; margin: 0; }
+.tank-note button {
+  font: inherit; color: #eef2f6; background: rgba(13,20,32,.55);
+  border: 1px solid #3a4a5c; border-radius: 999px; padding: .3rem .9rem; margin-top: .6rem; cursor: pointer;
+}
+.tank-note button:hover { border-color: var(--warm); }
+.tank :focus-visible { outline-color: var(--warm); }
 
-/* ── figure 1: transit ───────────────────────── */
-.transit { margin: clamp(3rem, 7vw, 5rem) 0 0; }
-.transit-stage {
-  background: var(--panel);
-  border-radius: 6px;
-  padding: clamp(.75rem, 2vw, 1.5rem);
+/* wavy accent under section headings, echoing the hero */
+h2::after {
+  content: ''; display: block; width: 4.5rem; height: 10px; margin-top: .6rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 10'%3E%3Cpath d='M1 5 Q 5.5 0 10 5 T 19 5 T 28 5 T 37 5 T 46 5 T 55 5 T 64 5 T 71 5' fill='none' stroke='%23ff9a1f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left center / contain;
 }
-.transit svg { display: block; width: 100%; height: auto; overflow: visible; }
-.transit .axis { stroke: var(--rule); stroke-width: 1; }
-.transit .tick { fill: var(--slate); font-family: var(--sans); font-size: 13px; }
-.transit .curve { fill: none; stroke: var(--ink); stroke-width: 2.25; stroke-linejoin: round; }
-.transit .ref { fill: none; stroke: var(--slate); stroke-width: 1.25; stroke-dasharray: 5 5; opacity: .8; }
-.transit .body { fill: #17202b; }
-.transit .cursor { stroke: var(--sodium-deep); stroke-width: 1.5; }
-.transit .dot { fill: var(--sodium-deep); }
-.transit-controls {
-  display: flex; align-items: center; gap: 1rem;
-  margin-top: .75rem;
-  font-family: var(--sans); font-size: .9375rem; color: var(--slate);
-}
-.transit-controls button {
-  font: inherit; color: var(--ink);
-  background: transparent; border: 1px solid var(--rule); border-radius: 4px;
-  padding: .35rem .85rem; cursor: pointer; min-width: 5.5rem;
-}
-.transit-controls button:hover { border-color: var(--slate); }
-.transit-controls label { display: flex; align-items: center; gap: .75rem; flex: 1; }
-.transit-controls input[type=range] { flex: 1; accent-color: var(--sodium-deep); }
-figcaption {
-  font-size: 1rem; line-height: 1.55; color: var(--slate);
-  max-width: var(--measure); margin-top: 1rem;
-}
+#research h2::after, #contact h2::after { filter: hue-rotate(190deg) saturate(1.4); }
+
+figcaption { font-size: 1rem; line-height: 1.55; color: var(--slate); max-width: var(--measure); margin-top: 1rem; }
 figcaption b { color: var(--ink); font-weight: 500; }
 
 /* ── sections ────────────────────────────────── */
@@ -231,6 +221,17 @@ html:not(.js) .copy { display: none; }
 .plain li:last-child { border-bottom: 1px solid var(--rule); }
 .plain .small { display: block; font-size: 1rem; color: var(--slate); line-height: 1.5; margin-top: .15rem; }
 
+/* off the clock */
+.otc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 2.25rem 3rem; max-width: 64rem; }
+.otc li { position: relative; padding-left: 2.25rem; font-size: 1.0625rem; line-height: 1.55; color: var(--slate); }
+.otc li b { display: block; color: var(--ink); font-weight: 500; font-size: 1.25rem; margin-bottom: .2rem; }
+.otc li::before {
+  content: ''; position: absolute; left: 0; top: .55rem; width: 1.1rem; height: 1.1rem; border-radius: 50%;
+  background: radial-gradient(circle, var(--dot) 0 22%, transparent 23% 42%, var(--dot) 43% 52%, transparent 53% 72%, var(--dot) 73% 80%, transparent 81%);
+}
+.otc li.w { --dot: var(--warm); }
+.otc li.c { --dot: var(--cool); }
+
 /* contact */
 .contact p.big { font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.3; font-weight: 300; max-width: 34rem; margin-bottom: 1.5rem; }
 .contact ul { font-family: var(--sans); font-size: 1.0625rem; list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .75rem 2rem; }
@@ -254,85 +255,52 @@ footer { padding-top: 6rem; padding-bottom: 2.5rem; font-family: var(--sans); fo
   .when em { display: inline; margin-left: .5rem; }
   .two { grid-template-columns: 1fr; }
   .refs > li { padding-left: 2.25rem; }
-  .transit-controls { flex-wrap: wrap; }
-  .transit .tick { font-size: 24px; }
+  .tank-note { text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#about">Skip to content</a>
 
-<header class="wrap top">
-  <a class="me" href="/">Rishabh Garg</a>
-  <nav aria-label="Sections">
-    <ul>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#software">Software</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li><a href="static/Resume.pdf">CV (PDF)</a></li>
-    </ul>
-  </nav>
-</header>
+<div class="tank" id="top">
+  <canvas id="tank" aria-hidden="true"></canvas>
+  <header class="wrap top">
+    <a class="me" href="/">Rishabh Garg</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#software">Software</a></li>
+        <li><a href="#off-the-clock">Off the clock</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="static/Resume.pdf">CV (PDF)</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="wrap name-space" id="name-space"><h1 class="sr">Rishabh Garg</h1></div>
+  <div class="wrap hero-foot">
+    <div>
+      <p class="lede">I study physics and applied &amp; computational mathematics at Caltech. I like fast numerical code, simulations you can poke at, and the occasional piece of hardware.</p>
+      <ul class="hero-links">
+        <li><a href="#research">See my work</a></li>
+        <li><a href="#publications">Read the papers</a></li>
+        <li><a href="mailto:rgarg@rishabhgarg.dev">Email me</a></li>
+      </ul>
+    </div>
+    <p class="tank-note">Move, click or tap to make waves. The letters are walls: this is the 2D wave equation, solved live in your browser.<br><button type="button" id="tank-toggle" aria-pressed="true">Pause</button></p>
+  </div>
+</div>
 
 <main id="main">
-  <div class="wrap hero">
-    <h1>Rishabh <span>Garg</span></h1>
-    <p class="lede">I study physics and applied mathematics at Caltech, and build computational models of things like volcanic moons around distant planets.</p>
-    <ul class="hero-links">
-      <li><a href="#research">See the research</a></li>
-      <li><a href="#publications">Read the papers</a></li>
-      <li><a href="mailto:rgarg@rishabhgarg.dev">Email me</a></li>
-    </ul>
-
-    <figure class="transit" id="fig1">
-      <div class="transit-stage">
-        <svg id="transit-svg" viewBox="0 0 1000 560" role="img" aria-labelledby="fig1-cap">
-          <defs>
-            <radialGradient id="limb" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="var(--star-core)"/>
-              <stop offset="62%" stop-color="var(--sodium)"/>
-              <stop offset="100%" stop-color="var(--star-limb)"/>
-            </radialGradient>
-            <clipPath id="plot-clip"><rect x="60" y="360" width="900" height="180"/></clipPath>
-          </defs>
-          <circle cx="500" cy="170" r="150" fill="url(#limb)"/>
-          <g id="bodies">
-            <circle id="moon-back" class="body" r="7.5" cx="-50" cy="-50"/>
-            <circle id="planet" class="body" r="21" cx="-50" cy="-50"/>
-            <circle id="moon-front" class="body" r="7.5" cx="-50" cy="-50"/>
-          </g>
-          <line class="axis" x1="60" y1="540" x2="960" y2="540"/>
-          <line class="axis" x1="60" y1="360" x2="60" y2="540"/>
-          <text class="tick" x="52" y="374" text-anchor="end">1.000</text>
-          <text class="tick" x="52" y="540" text-anchor="end" id="ymin-label">0.975</text>
-          <text class="tick" x="960" y="532" text-anchor="end">time →</text>
-          <text class="tick" x="72" y="352">relative brightness of the star</text>
-          <g clip-path="url(#plot-clip)">
-            <path id="ref-path" class="ref" d=""/>
-            <path id="curve-path" class="curve" d=""/>
-          </g>
-          <line id="cursor" class="cursor" x1="60" x2="60" y1="360" y2="540"/>
-          <circle id="cursor-dot" class="dot" r="4.5" cx="60" cy="370"/>
-        </svg>
-      </div>
-      <div class="transit-controls">
-        <button type="button" id="play" aria-pressed="true">Pause</button>
-        <label>Time <input type="range" id="scrub" min="0" max="599" value="0" aria-describedby="fig1-cap"></label>
-      </div>
-      <figcaption id="fig1-cap"><b>Figure 1.</b> A gas giant and its moon crossing their star. The solid line is the star's brightness. The dashed line is what the planet alone would produce, so every gap between the two is the moon. Sizes are exaggerated, and the star is drawn darker at its edge (limb darkening). The real signal in this work is subtler: sodium and sulfur gas vented by a volcanic, Io-like moon, seen as extra absorption in the planet's spectrum.</figcaption>
-    </figure>
-  </div>
-
   <section class="wrap" id="about" aria-labelledby="about-h">
     <h2 id="about-h">About</h2>
     <div class="about">
       <div class="prose">
         <p>I'm a first-year at the California Institute of Technology, class of 2030, double majoring in physics and applied and computational mathematics.</p>
         <p>From June 2025 to September 2026 I worked with Dr.&nbsp;Apurva Oza in Caltech's Division of Geological and Planetary Sciences on exomoons, the moons of planets around other stars. Most of that work was computational: Monte Carlo models of gas escaping a volcanic moon, and fast radiative transfer to predict what telescopes would see. Before Caltech I did network analysis of online terms of service with Prof.&nbsp;Hari Sundaram's Crowd Dynamics Lab at UIUC, and captained a CERN Beamline for Schools team whose proposal placed in the top 50 of 508 from 72 countries.</p>
-        <p>I care about open, reusable scientific software. I review submissions for the Journal of Open Source Software and publish my own code on GitHub. Away from a terminal I follow Formula&nbsp;1, play padel, read science fiction, and make documentary and news videos.</p>
+        <p>I care about open, reusable scientific software. I review submissions for the Journal of Open Source Software and publish my own code on GitHub. The rest of my time goes to things <a href="#off-the-clock">off the clock</a>.</p>
       </div>
       <dl class="facts">
         <img src="static/portrait.jpg" width="600" height="600" alt="Rishabh Garg" loading="lazy" decoding="async">
@@ -355,7 +323,7 @@ footer { padding-top: 6rem; padding-bottom: 2.5rem; font-family: var(--sans); fo
         </div>
         <figure>
           <img src="static/combined_mcmc_prometheus_models-1.png" width="720" height="241" alt="Model fits of sodium absorption at WASP-39 b from MCMC runs with PROMETHEUS." loading="lazy" decoding="async">
-          <figcaption><b>Figure 2.</b> MCMC fits with PROMETHEUS models for the sodium signal at WASP-39&nbsp;b.</figcaption>
+          <figcaption><b>Figure 1.</b> MCMC fits with PROMETHEUS models for the sodium signal at WASP-39&nbsp;b.</figcaption>
         </figure>
       </li>
 
@@ -368,7 +336,7 @@ footer { padding-top: 6rem; padding-bottom: 2.5rem; font-family: var(--sans); fo
         </div>
         <figure>
           <img src="static/C_UV_08.png" width="720" height="360" alt="PROMETHEUS model output across ultraviolet wavelengths." loading="lazy" decoding="async">
-          <figcaption><b>Figure 3.</b> Ultraviolet model output from PROMETHEUS.</figcaption>
+          <figcaption><b>Figure 2.</b> Ultraviolet model output from PROMETHEUS.</figcaption>
         </figure>
       </li>
 
@@ -381,7 +349,7 @@ footer { padding-top: 6rem; padding-bottom: 2.5rem; font-family: var(--sans); fo
         </div>
         <figure>
           <img src="static/setup2.png" width="1200" height="716" alt="Diagram of the proposed beamline experimental setup." loading="lazy" decoding="async">
-          <figcaption><b>Figure 4.</b> Proposed experimental setup on the beamline.</figcaption>
+          <figcaption><b>Figure 3.</b> Proposed experimental setup on the beamline.</figcaption>
         </figure>
       </li>
 
@@ -394,7 +362,7 @@ footer { padding-top: 6rem; padding-bottom: 2.5rem; font-family: var(--sans); fo
         </div>
         <figure>
           <img src="static/Reddit.png" width="480" height="237" alt="Network graph of how sections of Reddit's terms of service reference each other." loading="lazy" decoding="async">
-          <figcaption><b>Figure 5.</b> Reddit's terms of service as a network of linked policies.</figcaption>
+          <figcaption><b>Figure 4.</b> Reddit's terms of service as a network of linked policies.</figcaption>
         </figure>
       </li>
     </ol>
@@ -483,6 +451,19 @@ footer { padding-top: 6rem; padding-bottom: 2.5rem; font-family: var(--sans); fo
     </div>
   </section>
 
+  <section class="wrap" id="off-the-clock" aria-labelledby="otc-h">
+    <h2 id="otc-h">Off the clock</h2>
+    <ul class="otc">
+      <li class="w"><b>Formula&nbsp;1</b>Strategy calls and tyre degradation are just optimisation problems with better sound effects.</li>
+      <li class="c"><b>Padel</b>My current way to avoid a desk.</li>
+      <li class="w"><b>Science fiction</b>Ideally the kind where the physics mostly holds up.</li>
+      <li class="c"><b>Documentary and news video</b>I was show editor for my high school's news network, and I still make videos.</li>
+      <li class="w"><b>Hardware tinkering</b>A MIDI macro pad, audio tools, and a pixel-recolouring tool, all on <a href="https://github.com/rgphys?tab=repositories">GitHub</a>.</li>
+      <li class="c"><b>Competitions</b>Science Olympiad (2nd at state in Wind Power), National Science Bowl, speech and debate, and captaining a National Cyber League team into the top 1.5%.</li>
+      <li class="w"><b>Teaching</b>I started a free summer Python camp for elementary and middle schoolers, and tutor AP Physics and AP CS.</li>
+    </ul>
+  </section>
+
   <section class="wrap contact" id="contact" aria-labelledby="contact-h">
     <h2 id="contact-h">Contact</h2>
     <p class="big">If you're working on exoplanets, scientific software, or anything that needs a fast model, I'd like to hear about it.</p>
@@ -495,119 +476,164 @@ footer { padding-top: 6rem; padding-bottom: 2.5rem; font-family: var(--sans); fo
   </section>
 </main>
 
-<footer class="wrap">© 2026 Rishabh Garg. Figure 1 is computed live in your browser.</footer>
+<footer class="wrap">© 2026 Rishabh Garg. The ripple tank up top is a leapfrog finite-difference solver with absorbing edges, about 80 lines of JavaScript.</footer>
 
 <script>
-/* ── Figure 1: transit of a planet + moon with a live light curve ──────────
-   Brightness is integrated numerically over a limb-darkened stellar disk
-   (quadratic law), so the union of planet and moon is handled exactly
-   when the two overlap on the disk. */
+/* ── Ripple tank: the 2D wave equation on a grid, name letters as walls ───
+   Leapfrog finite differences: u_next = 2u - u_prev + c²∇²u, with a sponge
+   layer at the edges so waves leave the frame instead of ringing forever. */
 (function () {
-  const svg = document.getElementById('transit-svg');
-  if (!svg) return;
-  const N = 600;                    // time samples
-  const RS = 150, CX = 500, CY = 170;  // star in SVG units
-  const rp = 0.14, rm = 0.05;          // radii in stellar radii
-  const b = 0.28;                       // impact parameter
-  const am = 0.33, inc = 0.07;          // moon orbit (sky-projected)
-  const xSpan = 1.75;                   // planet x from -xSpan to +xSpan
-  const moonTurns = 1.6, moonPhase = 0.9;
-  const u1 = 0.42, u2 = 0.22;
-  const G = 360;                        // grid cells across the stellar diameter
-  const cell = 2 / G;
+  const canvas = document.getElementById('tank');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const hero = canvas.parentElement;
+  const space = document.getElementById('name-space');
+  const toggle = document.getElementById('tank-toggle');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function pos(i) {
-    const s = i / (N - 1);
-    const xp = -xSpan + 2 * xSpan * s, yp = b;
-    const th = moonPhase + 2 * Math.PI * moonTurns * s;
-    return { xp, yp, xm: xp + am * Math.cos(th), ym: yp + inc * Math.sin(th), front: Math.sin(th) < 0 };
-  }
-  function I(x, y) {
-    const r2 = x * x + y * y; if (r2 >= 1) return 0;
-    const m = 1 - Math.sqrt(1 - r2);
-    return 1 - u1 * m - u2 * m * m;
-  }
-  let total = 0;
-  for (let i = 0; i < G; i++) for (let j = 0; j < G; j++)
-    total += I(-1 + (i + .5) * cell, -1 + (j + .5) * cell);
+  const BG = [13, 20, 32], WARM = [255, 154, 31], COOL = [61, 139, 255];
+  const C2 = 0.24, DAMP = 0.9976;
+  let W, H, dpr, cols, rows, cell, u, up, wall, sponge, img, off, offCtx, layout;
+  let playing = !reduce, visible = true, raf = null, lastPoke = -1e9, lastDrop = 0, energyFrames = 0;
 
-  function blocked(p, withMoon) {
-    let sum = 0;
-    const x0 = Math.min(p.xp - rp, withMoon ? p.xm - rm : 9), x1 = Math.max(p.xp + rp, withMoon ? p.xm + rm : -9);
-    const y0 = Math.min(p.yp - rp, withMoon ? p.ym - rm : 9), y1 = Math.max(p.yp + rp, withMoon ? p.ym + rm : -9);
-    const i0 = Math.max(0, Math.floor((x0 + 1) / cell)), i1 = Math.min(G - 1, Math.ceil((x1 + 1) / cell));
-    const j0 = Math.max(0, Math.floor((y0 + 1) / cell)), j1 = Math.min(G - 1, Math.ceil((y1 + 1) / cell));
-    for (let i = i0; i <= i1; i++) {
-      const x = -1 + (i + .5) * cell;
-      for (let j = j0; j <= j1; j++) {
-        const y = -1 + (j + .5) * cell;
-        const inP = (x - p.xp) ** 2 + (y - p.yp) ** 2 < rp * rp;
-        const inM = withMoon && (x - p.xm) ** 2 + (y - p.ym) ** 2 < rm * rm;
-        if (inP || inM) sum += I(x, y);
+  function nameLayout(w) {
+    const content = Math.min(w, 1120);
+    const left = Math.max(w < 760 ? 20 : 32, (w - 1120) / 2 + 32);
+    const size = Math.max(64, Math.min(w * 0.135, 168));
+    const top = (w < 760 ? 150 : 110);
+    return { left, size, top, l1: top + size * 0.82, l2: top + size * 1.7, indent: size * 0.55, h: size * 1.95 };
+  }
+  function drawName(c, k) {
+    const L = layout;
+    c.textBaseline = 'alphabetic';
+    c.font = `400 ${L.size * k}px Spectral, Georgia, serif`;
+    c.fillText('Rishabh', L.left * k, L.l1 * k);
+    c.font = `italic 400 ${L.size * k}px Spectral, Georgia, serif`;
+    c.fillText('Garg', (L.left + L.indent) * k, L.l2 * k);
+  }
+
+  function setup() {
+    W = hero.clientWidth; H = hero.clientHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    layout = nameLayout(W);
+    space.style.setProperty('--name-h', (layout.top + layout.h - 70) + 'px');
+    H = hero.clientHeight; canvas.height = Math.round(H * dpr);
+    cell = W < 760 ? 3 : 4;
+    cols = Math.ceil(W / cell); rows = Math.ceil(H / cell);
+    u = new Float32Array(cols * rows); up = new Float32Array(cols * rows);
+    wall = new Uint8Array(cols * rows); sponge = new Float32Array(cols * rows);
+    const S = 14;
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      const d = Math.min(x, y, cols - 1 - x, rows - 1 - y);
+      sponge[y * cols + x] = d >= S ? DAMP : DAMP * (0.86 + 0.14 * d / S);
+    }
+    off = document.createElement('canvas'); off.width = cols; off.height = rows;
+    offCtx = off.getContext('2d');
+    // wall mask, rasterised at grid resolution with the same layout
+    const m = document.createElement('canvas'); m.width = cols; m.height = rows;
+    const mc = m.getContext('2d'); mc.fillStyle = '#fff'; drawName(mc, 1 / cell);
+    const md = mc.getImageData(0, 0, cols, rows).data;
+    for (let i = 0; i < cols * rows; i++) wall[i] = md[i * 4 + 3] > 90 ? 1 : 0;
+    img = offCtx.createImageData(cols, rows);
+    for (let i = 0; i < 4; i++) drop(Math.random() * cols, Math.random() * rows, 1.2, 1.6);
+    for (let i = 0; i < 90; i++) step();
+    render();
+  }
+
+  function drop(cx, cy, amp, r = 1.6) {
+    const R = Math.ceil(r * 3);
+    for (let y = Math.max(1, cy - R | 0); y < Math.min(rows - 1, cy + R); y++)
+      for (let x = Math.max(1, cx - R | 0); x < Math.min(cols - 1, cx + R); x++) {
+        const i = y * cols + x; if (wall[i]) continue;
+        u[i] += amp * Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * r * r));
+      }
+  }
+
+  function step() {
+    const n = new Float32Array(cols * rows);
+    for (let y = 1; y < rows - 1; y++) {
+      let i = y * cols + 1;
+      for (let x = 1; x < cols - 1; x++, i++) {
+        if (wall[i]) continue;
+        const lap = u[i - 1] + u[i + 1] + u[i - cols] + u[i + cols] - 4 * u[i];
+        n[i] = (2 * u[i] - up[i] + C2 * lap) * sponge[i];
       }
     }
-    return sum / total;
+    up = u; u = n;
   }
 
-  const flux = new Float32Array(N), ref = new Float32Array(N), P = [];
-  let fmin = 1;
-  for (let i = 0; i < N; i++) {
-    const p = pos(i); P.push(p);
-    flux[i] = 1 - blocked(p, true);
-    ref[i] = 1 - blocked(p, false);
-    fmin = Math.min(fmin, flux[i]);
-  }
-  const lo = Math.floor((fmin - 0.002) * 400) / 400;   // round down to 0.0025
-  document.getElementById('ymin-label').textContent = lo.toFixed(3);
-  const PX0 = 60, PX1 = 960, PY0 = 370, PY1 = 536;
-  const X = i => PX0 + (PX1 - PX0) * i / (N - 1);
-  const Y = f => PY0 + (PY1 - PY0) * (1 - f) / (1 - lo);
-  const path = (arr, n) => { let d = ''; for (let i = 0; i < n; i++) d += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(arr[i]).toFixed(1); return d; };
-
-  document.getElementById('ref-path').setAttribute('d', path(ref, N));
-  const curve = document.getElementById('curve-path');
-  const planet = document.getElementById('planet');
-  const mFront = document.getElementById('moon-front'), mBack = document.getElementById('moon-back');
-  const cursor = document.getElementById('cursor'), dot = document.getElementById('cursor-dot');
-  const scrub = document.getElementById('scrub'), btn = document.getElementById('play');
-
-  function draw(i) {
-    const p = P[i];
-    planet.setAttribute('cx', CX + p.xp * RS); planet.setAttribute('cy', CY + p.yp * RS);
-    const on = p.front ? mFront : mBack, off = p.front ? mBack : mFront;
-    on.setAttribute('cx', CX + p.xm * RS); on.setAttribute('cy', CY + p.ym * RS);
-    off.setAttribute('visibility', 'hidden'); on.setAttribute('visibility', 'visible');
-    curve.setAttribute('d', path(flux, i + 1));
-    cursor.setAttribute('x1', X(i)); cursor.setAttribute('x2', X(i));
-    dot.setAttribute('cx', X(i)); dot.setAttribute('cy', Y(flux[i]));
-    scrub.value = i;
+  function render() {
+    const d = img.data;
+    let e = 0;
+    for (let i = 0; i < cols * rows; i++) {
+      let v = u[i]; e += v * v;
+      v = Math.max(-1, Math.min(1, v * 1.5));
+      const t = 0.95 * Math.abs(v) ** 0.9, C = v > 0 ? WARM : COOL, j = i * 4;
+      d[j] = BG[0] + (C[0] - BG[0]) * t;
+      d[j + 1] = BG[1] + (C[1] - BG[1]) * t;
+      d[j + 2] = BG[2] + (C[2] - BG[2]) * t;
+      d[j + 3] = 255;
+    }
+    offCtx.putImageData(img, 0, 0);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(off, 0, 0, cols * cell * dpr, rows * cell * dpr);
+    ctx.fillStyle = '#eef2f6';
+    drawName(ctx, dpr);
+    return e;
   }
 
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let i = 0, playing = !reduce, last = 0, raf = null, visible = true;
-  const STEP_MS = 1000 / 40;            // ~15 s per transit
+  function frame(t) {
+    raf = null;
+    const ambient = playing;
+    if (ambient && t - lastPoke > 2500 && t - lastDrop > 950) {
+      lastDrop = t;
+      drop(8 + Math.random() * (cols - 16), 8 + Math.random() * (rows - 16), 1.3 + 0.8 * Math.random());
+    }
+    step(); step();
+    const e = render();
+    energyFrames = e > 0.5 ? 0 : energyFrames + 1;
+    // With ambient drops off (paused or reduced motion), keep running only
+    // while a visitor's splash is still moving.
+    if ((ambient || energyFrames < 30) && visible && !document.hidden) raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (raf === null && visible && !document.hidden) raf = requestAnimationFrame(frame); }
+
+  function gridPos(e) {
+    const r = canvas.getBoundingClientRect();
+    return [(e.clientX - r.left) / cell, (e.clientY - r.top) / cell];
+  }
+  let lastMove = 0;
+  hero.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    const now = performance.now(); if (now - lastMove < 40) return; lastMove = now;
+    const [x, y] = gridPos(e); lastPoke = now; drop(x, y, 0.22, 1.4); energyFrames = 0; kick();
+  });
+  hero.addEventListener('pointerdown', e => {
+    if (e.target.closest('a, button')) return;
+    const [x, y] = gridPos(e); lastPoke = performance.now(); drop(x, y, 2.4, 1.9); energyFrames = 0; kick();
+  });
 
   function setPlaying(v) {
-    playing = v;
-    btn.textContent = v ? 'Pause' : 'Play';
-    btn.setAttribute('aria-pressed', String(v));
-    sync();
+    playing = v; toggle.textContent = v ? 'Pause' : 'Play';
+    toggle.setAttribute('aria-pressed', String(v)); kick();
   }
-  function tick(t) {
-    raf = null;
-    if (!playing || !visible) return;
-    if (t - last >= STEP_MS) { last = t; i = (i + 1) % N; if (i === 0) i = 0; draw(i); }
-    raf = requestAnimationFrame(tick);
-  }
-  function sync() { if (playing && visible && !document.hidden && raf === null) raf = requestAnimationFrame(tick); }
+  toggle.addEventListener('click', () => setPlaying(!playing));
 
-  btn.addEventListener('click', () => { if (!playing && i >= N - 1) i = 0; setPlaying(!playing); });
-  scrub.addEventListener('input', () => { setPlaying(false); i = +scrub.value; draw(i); });
-  new IntersectionObserver(e => { visible = e[0].isIntersecting; sync(); }).observe(svg);
-  document.addEventListener('visibilitychange', sync);
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; kick(); }).observe(hero);
+  document.addEventListener('visibilitychange', kick);
+  let rt; let lastW = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => { if (hero.clientWidth !== lastW) { lastW = hero.clientWidth; setup(); } }, 200);
+  });
 
-  if (reduce) { i = Math.round(N * 0.5); draw(i); setPlaying(false); }
-  else { draw(0); setPlaying(true); }
+  const start = () => { lastW = hero.clientWidth; setup(); setPlaying(playing); };
+  const fonts = document.fonts ? Promise.race([
+    Promise.all([document.fonts.load('400 100px Spectral'), document.fonts.load('italic 400 100px Spectral')]),
+    new Promise(r => setTimeout(r, 1500))]) : Promise.resolve();
+  fonts.then(start, start);
 })();
 
 /* ── Copy BibTeX (the <details> below each entry is the no-JS fallback) ── */
