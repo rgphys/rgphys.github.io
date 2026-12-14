@@ -1,394 +1,263 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rishabh Garg — physics and computation at Caltech</title>
-<meta name="description" content="Rishabh Garg studies physics and applied mathematics at Caltech and builds computational models for astrophysics, including volcanic moons around exoplanets. Published in MNRAS and IEEE URTC; reviewer for the Journal of Open Source Software.">
-<meta name="author" content="Rishabh Garg">
-<link rel="canonical" href="https://rishabhgarg.dev/">
-<meta property="og:title" content="Rishabh Garg — physics and computation at Caltech">
-<meta property="og:description" content="Physics and applied mathematics at Caltech. Computational models for astrophysics.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://rishabhgarg.dev/">
-<meta property="og:image" content="https://rishabhgarg.dev/static/og-card.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Portrait of Rishabh Garg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Rishabh Garg — physics and computation at Caltech">
-<meta name="twitter:description" content="Physics and applied mathematics at Caltech. Computational models for astrophysics.">
-<meta name="twitter:image" content="https://rishabhgarg.dev/static/og-card.jpg">
-<meta name="theme-color" content="#edf0f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1620" media="(prefers-color-scheme: dark)">
-<meta name="color-scheme" content="light dark">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23f2a900'/><circle cx='42' cy='54' r='15' fill='%2317202b'/><circle cx='68' cy='44' r='6' fill='%2317202b'/></svg>">
-<style>
-:root {
-  --paper: #edf0f2;
-  --panel: #e3e8eb;
-  --ink: #17202b;
-  --slate: #56616e;
-  --rule: #c8d0d7;
-  --sodium: #f2a900;
-  --sodium-deep: #b77c00;
-  --link: #1e4f8f;
-  --star-core: #ffe7a3;
-  --star-limb: #e88a1a;
-  --deep-water: #0d1420;
-  --warm: #ff9a1f;
-  --cool: #3d8bff;
-  --serif: 'Spectral', Georgia, 'Times New Roman', serif;
-  --sans: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
-  --measure: 38rem;
-  --wide: 70rem;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0f1620;
-    --panel: #16202c;
-    --ink: #e4e8ec;
-    --slate: #98a3af;
-    --rule: #2a3644;
-    --sodium: #f5b83d;
-    --sodium-deep: #f5b83d;
-    --link: #9cc3f5;
-    --star-core: #fff0c4;
-    --star-limb: #e0861c;
-  }
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: 1.1875rem;
-  line-height: 1.62;
-  font-weight: 400;
-  font-variant-numeric: oldstyle-nums proportional-nums;
-  text-rendering: optimizeLegibility;
-}
-::selection { background: var(--sodium); color: #17202b; }
-
-a {
-  color: var(--link);
-  text-decoration-line: underline;
-  text-decoration-color: var(--sodium);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.22em;
-}
-a:hover { text-decoration-thickness: 3px; color: var(--ink); }
-:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
-
-.skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: .6rem 1rem; font-family: var(--sans); font-size: .9rem; z-index: 10; }
-.skip:focus { left: 1rem; top: 1rem; }
-
-.wrap { max-width: var(--wide); margin: 0 auto; padding-left: 2rem; padding-right: 2rem; }
-
-/* ── ripple-tank hero ─────────────────────────── */
-.tank {
-  position: relative;
-  background: var(--deep-water);
-  color: #eef2f6;
-  overflow: hidden;
-  min-height: min(56rem, 92vh);
-  display: flex; flex-direction: column;
-}
-.tank canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: crosshair; }
-.tank::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(13,20,32,.88) 0%, rgba(13,20,32,.55) 30%, transparent 55%); }
-.tank > .wrap { position: relative; z-index: 1; width: 100%; pointer-events: none; }
-.tank a, .tank button, .tank p, .tank li, .tank h1 span { pointer-events: auto; }
-.hero-name { margin: 0; font-weight: 400; color: #eef2f6; }
-.hero-name span { position: absolute; white-space: nowrap; }
-.hero-name .n2 { font-style: italic; }
-.js .hero-name span { visibility: hidden; }
-html:not(.js) .hero-name span { position: static; display: block; font-size: clamp(4rem, 13.5vw, 10.5rem); line-height: .95; }
-html:not(.js) .hero-name .n2 { padding-left: .55em; }
-.tank ::selection { background: var(--warm); color: #0d1420; }
-.top {
-  display: flex; justify-content: space-between; align-items: baseline;
-  flex-wrap: wrap; gap: .5rem 2rem;
-  padding-top: 1.75rem; padding-bottom: 1rem;
-  font-family: var(--sans); font-size: .9375rem;
-}
-.top .me { color: #eef2f6; text-decoration: none; font-weight: 500; }
-.top ul { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; list-style: none; margin: 0; padding: 0; }
-.top ul a { color: #b9c4cf; text-decoration: none; }
-.top ul a:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--warm); }
-.name-space { position: relative; height: var(--name-h, 22rem); }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.hero-foot { margin-top: auto; padding-bottom: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem 3rem; }
-.lede {
-  max-width: 31rem;
-  font-size: clamp(1.25rem, 2.1vw, 1.5rem);
-  line-height: 1.45; font-weight: 300;
-  margin: 0 0 1.25rem;
-  text-shadow: 0 1px 12px rgba(13,20,32,.9);
-}
-.hero-links { font-family: var(--sans); font-size: 1rem; display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin: 0; padding: 0; list-style: none; }
-.tank .hero-links a { color: #fff; text-decoration-color: var(--warm); }
-.tank-note { font-family: var(--sans); font-size: .875rem; margin: 0; }
-.tank-note button {
-  font: inherit; color: #eef2f6; background: rgba(13,20,32,.55);
-  border: 1px solid #3a4a5c; border-radius: 999px; padding: .3rem .9rem; cursor: pointer;
-}
-.tank-note button:hover { border-color: var(--warm); }
-.tank :focus-visible { outline-color: var(--warm); }
-
-/* wavy accent under section headings, echoing the hero */
-h2::after {
-  content: ''; display: block; width: 4.5rem; height: 10px; margin-top: .6rem;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 10'%3E%3Cpath d='M1 5 Q 5.5 0 10 5 T 19 5 T 28 5 T 37 5 T 46 5 T 55 5 T 64 5 T 71 5' fill='none' stroke='%23ff9a1f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left center / contain;
-}
-#research h2::after, #contact h2::after { filter: hue-rotate(190deg) saturate(1.4); }
-
-figcaption { font-size: 1rem; line-height: 1.55; color: var(--slate); max-width: var(--measure); margin-top: 1rem; }
-figcaption b { color: var(--ink); font-weight: 500; }
-
-/* ── sections ────────────────────────────────── */
-section { padding-top: clamp(4.5rem, 10vw, 7.5rem); }
-h2 {
-  font-weight: 400; font-size: clamp(2rem, 4vw, 2.75rem);
-  line-height: 1.1; letter-spacing: -0.015em;
-  margin: 0 0 2.25rem;
-}
-h3 { font-weight: 500; font-size: 1.375rem; line-height: 1.3; margin: 0 0 .6rem; }
-p { margin: 0 0 1.1em; }
-
-/* about */
-.about { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2.5rem 5rem; align-items: start; }
-.about .prose { max-width: var(--measure); }
-.about .prose p:first-child { font-size: 1.3rem; line-height: 1.5; }
-.facts { margin: 0; font-family: var(--sans); font-size: .9375rem; line-height: 1.45; }
-.facts img { width: 100%; height: auto; border-radius: 6px; display: block; margin-bottom: 1.5rem; aspect-ratio: 1; object-fit: cover; }
-.facts dt { color: var(--slate); margin-top: 1rem; }
-.facts dd { margin: .1rem 0 0; }
-
-/* research log */
-.entries { list-style: none; margin: 0; padding: 0; }
-.entry {
-  display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr) 20rem;
-  gap: 1rem 3rem;
-  padding: 2.5rem 0;
-  border-top: 1px solid var(--rule);
-}
-.entry:last-child { border-bottom: 1px solid var(--rule); }
-.when { font-family: var(--sans); font-size: .9375rem; color: var(--slate); padding-top: .3rem; font-variant-numeric: lining-nums tabular-nums; }
-.when em { display: block; font-style: normal; color: var(--sodium-deep); }
-.entry .text { max-width: var(--measure); }
-.entry .text p { margin-bottom: .75em; }
-.where { font-family: var(--sans); font-size: .9375rem; color: var(--slate); margin-bottom: .6rem !important; }
-.entry figure { margin: 0; }
-.entry figure img, .entry figure svg {
-  display: block; width: 100%; height: auto;
-  border-radius: 4px; background: #fff;
-}
-.entry figure svg { background: var(--panel); }
-.entry figcaption { font-size: .875rem; margin-top: .5rem; }
-
-/* publications */
-.refs { list-style: none; margin: 0; padding: 0; counter-reset: ref; max-width: 48rem; }
-.refs > li { counter-increment: ref; position: relative; padding-left: 3rem; margin-bottom: 2.5rem; }
-.refs > li::before {
-  content: '[' counter(ref) ']';
-  position: absolute; left: 0; top: .1rem;
-  font-family: var(--sans); font-size: .9375rem; color: var(--slate);
-  font-variant-numeric: lining-nums;
-}
-.refs .title { font-size: 1.3rem; line-height: 1.35; font-weight: 500; margin: 0 0 .4rem; }
-.refs .authors { margin: 0 0 .25rem; font-size: 1.0625rem; color: var(--slate); }
-.refs .authors b { color: var(--ink); font-weight: 500; }
-.refs .venue { margin: 0 0 .75rem; font-size: 1.0625rem; }
-.refs .actions { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-family: var(--sans); font-size: .9375rem; align-items: baseline; }
-.refs .actions button {
-  font: inherit; color: var(--link); background: none; border: 0; padding: 0; cursor: pointer;
-  text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 2px; text-underline-offset: .22em;
-}
-.refs details { margin-top: .75rem; }
-.refs summary { font-family: var(--sans); font-size: .9375rem; color: var(--slate); cursor: pointer; }
-.refs pre {
-  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: .8125rem; line-height: 1.6;
-  background: var(--panel); padding: 1rem 1.25rem; border-radius: 4px; overflow-x: auto; margin: .75rem 0 0;
-}
-html:not(.js) .copy { display: none; }
-.also { max-width: var(--measure); color: var(--slate); font-size: 1.0625rem; }
-
-/* software */
-.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 5rem; }
-.two > div { max-width: var(--measure); }
-.plain { list-style: none; padding: 0; margin: 0; }
-.plain li { padding: .9rem 0; border-top: 1px solid var(--rule); }
-.plain li:last-child { border-bottom: 1px solid var(--rule); }
-.plain .small { display: block; font-size: 1rem; color: var(--slate); line-height: 1.5; margin-top: .15rem; }
-
-/* off the clock */
-.otc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 2.25rem 3rem; max-width: 64rem; }
-.otc li { position: relative; padding-left: 2.25rem; font-size: 1.0625rem; line-height: 1.55; color: var(--slate); }
-.otc li b { display: block; color: var(--ink); font-weight: 500; font-size: 1.25rem; margin-bottom: .2rem; }
-.otc li::before {
-  content: ''; position: absolute; left: 0; top: .55rem; width: 1.1rem; height: 1.1rem; border-radius: 50%;
-  background: radial-gradient(circle, var(--dot) 0 22%, transparent 23% 42%, var(--dot) 43% 52%, transparent 53% 72%, var(--dot) 73% 80%, transparent 81%);
-}
-.otc li.w { --dot: var(--warm); }
-.otc li.c { --dot: var(--cool); }
-
-/* contact */
-.contact p.big { font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.3; font-weight: 300; max-width: 34rem; margin-bottom: 1.5rem; }
-.contact ul { font-family: var(--sans); font-size: 1.0625rem; list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .75rem 2rem; }
-
-footer { padding-top: 6rem; padding-bottom: 2.5rem; font-family: var(--sans); font-size: .875rem; color: var(--slate); }
-
-/* ── responsive ──────────────────────────────── */
-@media (max-width: 1000px) {
-  .entry { grid-template-columns: 6.5rem minmax(0, 1fr); }
-  .entry figure { grid-column: 2; max-width: 26rem; }
-}
-@media (max-width: 760px) {
-  .wrap { padding-left: 1.25rem; padding-right: 1.25rem; }
-  body { font-size: 1.125rem; }
-  .about { grid-template-columns: 1fr; }
-  .facts { display: grid; grid-template-columns: 7rem 1fr; gap: 0 1.25rem; align-items: start; }
-  .facts img { grid-row: span 8; margin: 0; }
-  .facts dt:first-of-type { margin-top: 0; }
-  .entry { grid-template-columns: 1fr; gap: .5rem; padding: 2rem 0; }
-  .entry figure { grid-column: 1; margin-top: .75rem; }
-  .when em { display: inline; margin-left: .5rem; }
-  .two { grid-template-columns: 1fr; }
-  .refs > li { padding-left: 2.25rem; }
-}
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-</style>
-<script>document.documentElement.classList.add('js');</script>
-</head>
-<body>
-<a class="skip" href="#about">Skip to content</a>
-
-<div class="tank" id="top">
-  <canvas id="tank" aria-hidden="true"></canvas>
-  <header class="wrap top">
-    <a class="me" href="/">Rishabh Garg</a>
-    <nav aria-label="Sections">
-      <ul>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#software">Software</a></li>
-        <li><a href="#off-the-clock">Off the clock</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="static/Resume.pdf">CV (PDF)</a></li>
-      </ul>
-    </nav>
-  </header>
-  <div class="wrap name-space" id="name-space"><h1 class="hero-name" id="hero-name"><span class="n1">Rishabh</span> <span class="n2">Garg</span></h1></div>
-  <div class="wrap hero-foot">
-    <div>
-      <p class="lede">Undergraduate in physics and applied and computational mathematics at the California Institute of Technology, with research experience in computational astrophysics and network analysis.</p>
-      <ul class="hero-links">
-        <li><a href="#research">Research</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
-    <p class="tank-note"><button type="button" id="tank-toggle" aria-label="Pause the background animation">Pause</button></p>
-  </div>
-</div>
-
-<main id="main">
-  <section class="wrap" id="about" aria-labelledby="about-h">
-    <h2 id="about-h">About</h2>
-    <div class="about">
-      <div class="prose">
-        <p>I'm a first-year at the California Institute of Technology, class of 2030, double majoring in physics and applied and computational mathematics.</p>
-        <p>From June 2025 to September 2026 I worked with Dr.&nbsp;Apurva Oza in Caltech's Division of Geological and Planetary Sciences on exomoons, the moons of planets around other stars. Most of that work was computational: Monte Carlo models of gas escaping a volcanic moon, and fast radiative transfer to predict what telescopes would see. Before Caltech I did network analysis of online terms of service with Prof.&nbsp;Hari Sundaram's Crowd Dynamics Lab at UIUC, and captained a CERN Beamline for Schools team whose proposal placed in the top 50 of 508 from 72 countries.</p>
-        <p>I care about open, reusable scientific software. I review submissions for the Journal of Open Source Software and publish my own code on GitHub. The rest of my time goes to things <a href="#off-the-clock">off the clock</a>.</p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rishabh Garg — physics and computation at Caltech</title>
+    <meta
+      name="description"
+      content="Rishabh Garg studies physics and applied mathematics at Caltech. Research in computational physics, numerical simulation, inverse problems and open-source scientific software."
+    />
+    <meta name="author" content="Rishabh Garg" />
+    <link rel="canonical" href="https://rishabhgarg.dev/" />
+    <meta property="og:title" content="Rishabh Garg — physics and computation at Caltech" />
+    <meta
+      property="og:description"
+      content="Physics and applied mathematics at Caltech. Computational physics, inverse problems and scientific software."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rishabhgarg.dev/" />
+    <meta property="og:image" content="https://rishabhgarg.dev/static/og-card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Portrait of Rishabh Garg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rishabh Garg — physics and computation at Caltech" />
+    <meta
+      name="twitter:description"
+      content="Physics and applied mathematics at Caltech. Computational physics, inverse problems and scientific software."
+    />
+    <meta name="twitter:image" content="https://rishabhgarg.dev/static/og-card.jpg" />
+    <link rel="icon" href="static/orbit.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.theme || "";
+      } catch {}
+    </script>
+    <script defer src="attractor.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#top"
+          ><img src="static/orbit.svg" width="40" height="40" alt="" />Rishabh Garg</a
+        >
+        <nav id="nav" aria-label="Main">
+          <a href="#research">Research</a><a href="#publications">Publications</a
+          ><a href="#software">Software</a><a href="#about">About</a><a href="#contact">Contact</a>
+        </nav>
+        <a class="cv" href="static/Resume.pdf" aria-label="View CV (PDF)"
+          >CV <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+        ></a>
+        <button id="theme" aria-label="Toggle dark mode">
+          <svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z" /></svg>
+        </button>
+        <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+          <svg viewBox="0 0 24 24"><path d="M2 7h20M2 17h20" /></svg>
+        </button>
       </div>
-      <dl class="facts">
-        <img src="static/portrait.jpg" width="600" height="600" alt="Rishabh Garg" loading="lazy" decoding="async">
-        <dt>Studying</dt><dd>Physics and Applied &amp; Computational Mathematics, Caltech, class of 2030</dd>
-        <dt>Reviewing for</dt><dd>Journal of Open Source Software</dd>
-        <dt>Recent honours</dt><dd>National Science Bowl, 4th at the JPL regional (2025); Congressional Award Gold (2026)</dd>
-      </dl>
-    </div>
-  </section>
-
-  <section class="wrap" id="research" aria-labelledby="research-h">
-    <h2 id="research-h">Research</h2>
-    <ol class="entries" reversed>
-      <li class="entry">
-        <div class="when">2025<em>Published</em></div>
-        <div class="text">
-          <h3>Volcanic satellites venting Na, K and SO₂</h3>
-          <p class="where">Caltech, published in MNRAS</p>
-          <p>Modelled how gas from volcanic exomoons would appear in optical and infrared transit spectra, including the sodium signal around WASP-39&nbsp;b. My part was the Monte Carlo and radiative transfer modelling. The work also fed a DPS–EPSC 2025 presentation and proposals for ESO's Very Large Telescope (Period&nbsp;115) and JWST Cycle&nbsp;5. <a href="#pub-oza2025">Paper [2]</a></p>
+    </header>
+    <main id="main">
+      <div class="wrap hero">
+        <div>
+          <div class="kicker">Physics &amp; Computation</div>
+          <h1>Rishabh Garg<span>.</span></h1>
+          <p>
+            I study physics and applied mathematics at <strong>Caltech</strong>. I build simulations and
+            scientific software. I’m especially interested in inverse problems: how much can we learn about
+            a physical system from limited measurements?
+          </p>
+          <div class="social">
+            <a href="mailto:rgarg@rishabhgarg.dev"
+              ><svg viewBox="0 0 24 24">
+                <rect x="2" y="4" width="20" height="16" rx="3" />
+                <path d="m3 6 9 7 9-7" /></svg
+              >Email</a
+            >
+            <a href="https://github.com/rgphys"
+              ><svg
+                fill="currentColor"
+                aria-hidden="true"
+                role="img"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                /></svg
+              >GitHub</a
+            >
+            <a href="https://www.linkedin.com/in/rishabh-garg-34a5a51b7/"
+              ><svg viewBox="0 0 24 24" fill="currentColor">
+                <rect x="1" y="1" width="22" height="22" rx="3" />
+                <path
+                  fill="var(--paper)"
+                  d="M5 9h3v10H5zm5 0h3v1.4C15 7.7 20 8 20 13v6h-3v-5.2c0-3-4-3-4 0V19h-3z"
+                />
+                <circle fill="var(--paper)" cx="6.5" cy="6" r="1.7" /></svg
+              >LinkedIn</a
+            >
+          </div>
         </div>
-        <figure>
-          <img src="static/combined_mcmc_prometheus_models-1.png" width="720" height="241" alt="Model fits of sodium absorption at WASP-39 b from MCMC runs with PROMETHEUS." loading="lazy" decoding="async">
-          <figcaption><b>Figure 1.</b> MCMC fits with PROMETHEUS models for the sodium signal at WASP-39&nbsp;b.</figcaption>
+        <figure class="model">
+          <div class="grid">
+            <canvas
+              aria-label="Numerical solution of the Lorenz equations projected onto the x-z plane."
+            ></canvas>
+          </div>
+          <figcaption>
+            <details>
+              <summary>Lorenz attractor</summary>
+              <div>
+                dx/dt = σ(y − x)<br />dy/dt = x(ρ − z) − y<br />dz/dt = xy − βz<br /><br />σ = 10, ρ = 28, β
+                = 8/3<br />RK4 · Δt = 0.005
+              </div>
+            </details>
+            <button id="pause" aria-label="Pause trajectory">
+              <svg viewBox="0 0 20 20"><path d="M7 5v10M13 5v10" /></svg>
+            </button>
+          </figcaption>
         </figure>
-      </li>
+      </div>
+      <section class="wrap" id="research" aria-labelledby="research-h">
+        <h2 id="research-h">Selected research</h2>
+        <ol class="entries">
+          <li class="entry">
+            <div class="when">2025<em>Top 50 of 508</em></div>
+            <div class="text">
+              <h3>Simulating electron beams with Geant4</h3>
+              <p class="where">CERN Beamline for Schools · Team captain, Portola High School</p>
+              <p>
+                How does the shape of an aperture affect the spread of a relativistic electron beam? I
+                simulated electron scattering in Geant4 to compare aperture symmetries and beam divergence.
+                Our proposal placed in the top 50 of 508 from 72 countries.
+                <a
+                  href="https://beamlineforschools.cern/wp-content/uploads/2025/12/BL4S_all-winners_2025.pdf"
+                  >Winners list (PDF)</a
+                >
+              </p>
+            </div>
+            <figure>
+              <img
+                src="static/setup2.png"
+                width="1200"
+                height="716"
+                alt="Diagram of the proposed beamline experimental setup."
+              />
+              <figcaption><b>Figure 1.</b> Proposed experimental setup on the beamline.</figcaption>
+            </figure>
+          </li>
 
-      <li class="entry">
-        <div class="when">2024–26<em>Open source</em></div>
-        <div class="text">
-          <h3>PROMETHEUS, made fast</h3>
-          <p class="where">Open source, <a href="https://github.com/rgphys/Prometheus">rgphys/Prometheus</a>; presented at the NASA Earth &amp; Planetary Cloud Workshop (2026)</p>
-          <p>Rewrote the radiative transfer code PROMETHEUS around vectorized NumPy and Numba, for roughly a 200-fold speedup. That made inverse modelling practical: fitting models to data rather than just predicting spectra. I've since added absorption from multiple line species and continuum opacity, and presented it as a coupled atmosphere–exosphere model at NASA's Earth &amp; Planetary Cloud Workshop.</p>
-        </div>
-        <figure>
-          <img src="static/C_UV_08.png" width="720" height="360" alt="PROMETHEUS model output across ultraviolet wavelengths." loading="lazy" decoding="async">
-          <figcaption><b>Figure 2.</b> Ultraviolet model output from PROMETHEUS.</figcaption>
-        </figure>
-      </li>
+          <li class="entry">
+            <div class="when">2024–26<em>Open source</em></div>
+            <div class="text">
+              <h3>Accelerating radiative transfer with PROMETHEUS</h3>
+              <p class="where">
+                Open source, <a href="https://github.com/rgphys/Prometheus">rgphys/Prometheus</a>; presented
+                at the NASA Earth &amp; Planetary Cloud Workshop (2026)
+              </p>
+              <p>
+                I rewrote the radiative transfer solver using vectorized NumPy and Numba. A roughly 200-fold
+                speedup made it practical to run the model repeatedly to fit observed spectra. I also added
+                support for multiple absorbing species and continuum opacity.
+              </p>
+            </div>
+            <figure>
+              <img
+                src="static/C_UV_08.png"
+                width="720"
+                height="360"
+                alt="PROMETHEUS model output across ultraviolet wavelengths."
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption><b>Figure 2.</b> Ultraviolet model output from PROMETHEUS.</figcaption>
+            </figure>
+          </li>
 
-      <li class="entry">
-        <div class="when">2025<em>Top 50 of 508</em></div>
-        <div class="text">
-          <h3>CERN Beamline for Schools</h3>
-          <p class="where">Team captain, Portola High School Physics Club</p>
-          <p>Our proposal studied how relativistic electron beams scatter through apertures of different symmetry, with the aim of better beam collimation. I simulated the setup in Geant4 to examine aperture symmetry and beam divergence. CERN ranked it in the top 50 of 508 proposals from 72 countries. <a href="https://beamlineforschools.cern/wp-content/uploads/2025/12/BL4S_all-winners_2025.pdf">Winners list (PDF)</a></p>
-        </div>
-        <figure>
-          <img src="static/setup2.png" width="1200" height="716" alt="Diagram of the proposed beamline experimental setup." loading="lazy" decoding="async">
-          <figcaption><b>Figure 3.</b> Proposed experimental setup on the beamline.</figcaption>
-        </figure>
-      </li>
+          <li class="entry">
+            <div class="when">2025<em>Published</em></div>
+            <div class="text">
+              <h3>Transit spectra of volcanic exomoons</h3>
+              <p class="where">Caltech, published in MNRAS</p>
+              <p>
+                I modeled how sodium, potassium and sulfur dioxide from volcanic exomoons would appear in
+                optical and infrared transit spectra, including the sodium signal around WASP-39&nbsp;b. My
+                part was the Monte Carlo and radiative transfer modelling. The work also fed a DPS–EPSC 2025
+                presentation and proposals for ESO's Very Large Telescope (Period&nbsp;115) and JWST
+                Cycle&nbsp;5. <a href="#pub-oza2025">Paper [2]</a>
+              </p>
+            </div>
+            <figure>
+              <img
+                src="static/combined_mcmc_prometheus_models-1.png"
+                width="720"
+                height="241"
+                alt="Model fits of sodium absorption at WASP-39 b from MCMC runs with PROMETHEUS."
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                <b>Figure 3.</b> MCMC fits with PROMETHEUS models for the sodium signal at WASP-39&nbsp;b.
+              </figcaption>
+            </figure>
+          </li>
 
-      <li class="entry">
-        <div class="when">2024–25<em>Published</em></div>
-        <div class="text">
-          <h3>The structure of terms of service</h3>
-          <p class="where">Crowd Dynamics Lab, UIUC, with Hari Sundaram</p>
-          <p>Built a pipeline that scrapes the terms of service of major platforms, turns their cross-referencing sub-policies into networks, and measures how hard they are to follow. The goal is to show users what they are actually agreeing to. <a href="#pub-garg2025">Paper [1]</a> and <a href="https://github.com/rgphys/ToS-Complexity">code</a>.</p>
-        </div>
-        <figure>
-          <img src="static/Reddit.png" width="480" height="237" alt="Network graph of how sections of Reddit's terms of service reference each other." loading="lazy" decoding="async">
-          <figcaption><b>Figure 4.</b> Reddit's terms of service as a network of linked policies.</figcaption>
-        </figure>
-      </li>
-    </ol>
-  </section>
+          <li class="entry">
+            <div class="when">2024–25<em>Published</em></div>
+            <div class="text">
+              <h3>The structure of terms of service</h3>
+              <p class="where">Crowd Dynamics Lab, UIUC, with Hari Sundaram</p>
+              <p>
+                Built a pipeline that scrapes the terms of service of major platforms, turns their
+                cross-referencing sub-policies into networks, and measures how hard they are to follow. The
+                goal is to show users what they are actually agreeing to.
+                <a href="#pub-garg2025">Paper [1]</a> and
+                <a href="https://github.com/rgphys/ToS-Complexity">code</a>.
+              </p>
+            </div>
+            <figure>
+              <img
+                src="static/Reddit.png"
+                width="480"
+                height="237"
+                alt="Network graph of how sections of Reddit's terms of service reference each other."
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                <b>Figure 4.</b> Reddit's terms of service as a network of linked policies.
+              </figcaption>
+            </figure>
+          </li>
+        </ol>
+      </section>
 
-  <section class="wrap" id="publications" aria-labelledby="pubs-h">
-    <h2 id="pubs-h">Publications</h2>
-    <ol class="refs">
-      <li id="pub-garg2025">
-        <p class="title">Measuring the complexity of sub-policies in online terms of service networks</p>
-        <p class="authors"><b>Garg, R.</b>, Huang, Z., &amp; Sundaram, H.</p>
-        <p class="venue"><i>2025 IEEE MIT Undergraduate Research Technology Conference (URTC)</i>, Cambridge, MA, pp.&nbsp;1–5. First author.</p>
-        <div class="actions">
-          <a href="https://doi.org/10.1109/URTC68753.2025.11533052">doi:10.1109/URTC68753.2025.11533052</a>
-          <a href="https://github.com/rgphys/ToS-Complexity">Code</a>
-          <button type="button" class="copy" data-bibtex-for="bib-garg2025">Copy BibTeX</button>
-        </div>
-        <details>
-          <summary>Show BibTeX</summary>
-<pre id="bib-garg2025">@inproceedings{garg2025measuring,
+      <section class="wrap" id="publications" aria-labelledby="pubs-h">
+        <h2 id="pubs-h">Publications</h2>
+        <ol class="refs">
+          <li id="pub-garg2025">
+            <p class="title">
+              Measuring the complexity of sub-policies in online terms of service networks
+            </p>
+            <p class="authors"><b>Garg, R.</b>, Huang, Z., &amp; Sundaram, H.</p>
+            <p class="venue">
+              <i>2025 IEEE MIT Undergraduate Research Technology Conference (URTC)</i>, Cambridge, MA,
+              pp.&nbsp;1–5. First author.
+            </p>
+            <div class="actions">
+              <a href="https://doi.org/10.1109/URTC68753.2025.11533052"
+                >doi:10.1109/URTC68753.2025.11533052</a
+              >
+              <a href="https://github.com/rgphys/ToS-Complexity">Code</a>
+              <button type="button" class="copy" data-bibtex-for="bib-garg2025">Copy BibTeX</button>
+            </div>
+            <details>
+              <summary>Show BibTeX</summary>
+              <pre id="bib-garg2025">
+@inproceedings{garg2025measuring,
   author    = {Garg, Rishabh and Huang, Ziheng and Sundaram, Hari},
   title     = {Measuring the Complexity of Sub-Policies in Online
                Terms of Service Networks},
@@ -400,20 +269,30 @@ footer { padding-top: 6rem; padding-bottom: 2.5rem; font-family: var(--sans); fo
   year      = {2025},
   doi       = {10.1109/URTC68753.2025.11533052}
 }</pre>
-        </details>
-      </li>
-      <li id="pub-oza2025">
-        <p class="title">Volcanic satellites tidally venting Na, K, and SO<sub>2</sub> in optical and infrared light</p>
-        <p class="authors">Oza, A.&nbsp;V., Gebek, A., Meyer zu Westram, M., Tokadjian, A., Piro, A.&nbsp;L., Hu, R., Unni, A., Chari, R., Bello-Arufe, A., Schmidt, C.&nbsp;A., Louca, A.&nbsp;J., Miguel, Y., Estrela, R., Yang, J., Damiano, M., Hasegawa, Y., Welbanks, L., Powell, D., <b>Garg, R.</b>, Gupta, P., Yung, Y.&nbsp;L., &amp; Lopes, R.&nbsp;M.&nbsp;C.</p>
-        <p class="venue"><i>Monthly Notices of the Royal Astronomical Society</i>, 546(1), staf1526 (2025).</p>
-        <div class="actions">
-          <a href="https://doi.org/10.1093/mnras/staf1526">doi:10.1093/mnras/staf1526</a>
-          <a href="https://github.com/rgphys/Prometheus">Code</a>
-          <button type="button" class="copy" data-bibtex-for="bib-oza2025">Copy BibTeX</button>
-        </div>
-        <details>
-          <summary>Show BibTeX</summary>
-<pre id="bib-oza2025">@article{oza2025volcanic,
+            </details>
+          </li>
+          <li id="pub-oza2025">
+            <p class="title">
+              Volcanic satellites tidally venting Na, K, and SO<sub>2</sub> in optical and infrared light
+            </p>
+            <p class="authors">
+              Oza, A.&nbsp;V., Gebek, A., Meyer zu Westram, M., Tokadjian, A., Piro, A.&nbsp;L., Hu, R.,
+              Unni, A., Chari, R., Bello-Arufe, A., Schmidt, C.&nbsp;A., Louca, A.&nbsp;J., Miguel, Y.,
+              Estrela, R., Yang, J., Damiano, M., Hasegawa, Y., Welbanks, L., Powell, D., <b>Garg, R.</b>,
+              Gupta, P., Yung, Y.&nbsp;L., &amp; Lopes, R.&nbsp;M.&nbsp;C.
+            </p>
+            <p class="venue">
+              <i>Monthly Notices of the Royal Astronomical Society</i>, 546(1), staf1526 (2025).
+            </p>
+            <div class="actions">
+              <a href="https://doi.org/10.1093/mnras/staf1526">doi:10.1093/mnras/staf1526</a>
+              <a href="https://github.com/rgphys/Prometheus">Code</a>
+              <button type="button" class="copy" data-bibtex-for="bib-oza2025">Copy BibTeX</button>
+            </div>
+            <details>
+              <summary>Show BibTeX</summary>
+              <pre id="bib-oza2025">
+@article{oza2025volcanic,
   author  = {Oza, Apurva V. and Gebek, Andrea and Meyer zu Westram, Moritz
              and Tokadjian, Armen and Piro, Anthony L. and Hu, Renyu
              and Unni, Athira and Chari, Raghav and Bello-Arufe, Aaron
@@ -431,284 +310,220 @@ footer { padding-top: 6rem; padding-bottom: 2.5rem; font-family: var(--sans); fo
   year    = {2025},
   doi     = {10.1093/mnras/staf1526}
 }</pre>
-        </details>
-      </li>
-    </ol>
-    <p class="also">Talks and posters: <i>Atmosphere–exosphere modeling with Prometheus</i>, Garg &amp; Oza, NASA Earth &amp; Planetary Cloud Workshop (2026). <i>Political polarity in US colleges</i>, Mui et&nbsp;al. incl. Garg, poster at IEEE MIT URTC (2023).</p>
-  </section>
+            </details>
+          </li>
+        </ol>
+        <p class="also">
+          Talks and posters: <i>Atmosphere–exosphere modeling with Prometheus</i>, Garg &amp; Oza, NASA
+          Earth &amp; Planetary Cloud Workshop (2026). <i>Political polarity in US colleges</i>, Mui
+          et&nbsp;al. incl. Garg, poster at IEEE MIT URTC (2023).
+        </p>
+      </section>
 
-  <section class="wrap" id="software" aria-labelledby="sw-h">
-    <h2 id="sw-h">Software and service</h2>
-    <div class="two">
-      <div>
-        <h3>Code</h3>
-        <ul class="plain">
-          <li><a href="https://github.com/rgphys/Prometheus">PROMETHEUS</a><span class="small">Radiative transfer for exoplanet and exomoon atmospheres, vectorized with NumPy and Numba.</span></li>
-          <li><a href="https://github.com/rgphys/ToS-Complexity">ToS-Complexity</a><span class="small">Scraping and network analysis of terms-of-service documents.</span></li>
-          <li>Smaller tools<span class="small">Audio utilities, a pixel-recolouring tool, and firmware for a MIDI macro pad. All on <a href="https://github.com/rgphys?tab=repositories">GitHub</a>.</span></li>
+      <section class="wrap" id="software" aria-labelledby="sw-h">
+        <h2 id="sw-h">Software and service</h2>
+        <div class="two">
+          <div>
+            <h3>Code</h3>
+            <ul class="plain">
+              <li>
+                <a href="https://github.com/rgphys/Prometheus">PROMETHEUS</a
+                ><span class="small"
+                  >Radiative transfer for exoplanet and exomoon atmospheres, vectorized with NumPy and
+                  Numba.</span
+                >
+              </li>
+              <li>
+                <a href="https://github.com/rgphys/ToS-Complexity">ToS-Complexity</a
+                ><span class="small">Scraping and network analysis of terms-of-service documents.</span>
+              </li>
+              <li>
+                Smaller tools<span class="small"
+                  >Audio utilities, a pixel-recolouring tool, and firmware for a MIDI macro pad. All on
+                  <a href="https://github.com/rgphys?tab=repositories">GitHub</a>.</span
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>Reviewing</h3>
+            <p>
+              I review software papers for the
+              <a href="https://joss.theoj.org/">Journal of Open Source Software</a>, including TMMax, a
+              package for modelling light passing through layered materials. Reviewing means installing the
+              code, running its tests and examples, and checking that the documentation lets a stranger
+              actually use it.
+            </p>
+            <h3 style="margin-top: 2rem">Tools I use most</h3>
+            <p>
+              Python (NumPy, SciPy, Numba, matplotlib), C++, Java, C#, Go, R, MATLAB and JavaScript; Geant4
+              and ROOT; LaTeX, Git and Linux. Methods: Monte Carlo and MCMC, radiative transfer, statistical
+              analysis, parallel computing.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="wrap" id="about" aria-labelledby="about-h">
+        <h2 id="about-h">About</h2>
+        <div class="about">
+          <div class="prose">
+            <p>
+              I'm a first-year at the California Institute of Technology, class of 2030, double majoring in
+              physics and applied and computational mathematics.
+            </p>
+            <p>
+              My projects have taken me from simulating particle scattering in Geant4 to studying networks
+              of linked policies with Prof.&nbsp;Hari Sundaram's Crowd Dynamics Lab at UIUC. At Caltech, I
+              worked with Dr.&nbsp;Apurva Oza from June 2025 to September 2026, using Monte Carlo
+              simulations and radiative transfer to predict how gas escaping a volcanic moon would affect a
+              measured spectrum.
+            </p>
+            <p>
+              I care about open, reusable scientific software. I review submissions for the Journal of Open
+              Source Software and publish my own code on GitHub. The rest of my time goes to things
+              <a href="#off-the-clock">off the clock</a>.
+            </p>
+          </div>
+          <aside class="facts">
+            <img
+              src="static/portrait.jpg"
+              width="600"
+              height="600"
+              alt="Rishabh Garg"
+              loading="lazy"
+              decoding="async"
+            />
+            <dl>
+              <dt>Studying</dt>
+              <dd>Physics and Applied &amp; Computational Mathematics, Caltech, class of 2030</dd>
+              <dt>Reviewing for</dt>
+              <dd>Journal of Open Source Software</dd>
+              <dt>Recent honours</dt>
+              <dd>
+                National Science Bowl, 4th at the JPL regional (2025); Congressional Award Gold (2026)
+              </dd>
+            </dl>
+          </aside>
+        </div>
+      </section>
+      <section class="wrap" id="off-the-clock" aria-labelledby="otc-h">
+        <h2 id="otc-h">Off the clock</h2>
+        <ul class="otc">
+          <li class="w">
+            <b>Formula&nbsp;1</b>Strategy calls and tyre degradation are just optimisation problems with
+            better sound effects.
+          </li>
+          <li class="c"><b>Science fiction</b>Ideally the kind where the physics mostly holds up.</li>
+          <li class="w"><b>Drone flying</b>I fly drones in my spare time.</li>
+          <li class="c"><b>Flute</b>I play the flute.</li>
+          <li class="w"><b>Running</b>I ran cross country and still run regularly.</li>
+          <li class="c">
+            <b>Teaching</b>I started a free summer Python camp for elementary and middle schoolers, and
+            tutor AP Physics and AP CS.
+          </li>
         </ul>
-      </div>
-      <div>
-        <h3>Reviewing</h3>
-        <p>I review software papers for the <a href="https://joss.theoj.org/">Journal of Open Source Software</a>, including TMMax, a package for modelling light passing through layered materials. Reviewing means installing the code, running its tests and examples, and checking that the documentation lets a stranger actually use it.</p>
-        <h3 style="margin-top:2rem">Tools I use most</h3>
-        <p>Python (NumPy, SciPy, Numba, matplotlib), C++, Java, C#, Go, R, MATLAB and JavaScript; Geant4 and ROOT; LaTeX, Git and Linux. Methods: Monte Carlo and MCMC, radiative transfer, statistical analysis, parallel computing.</p>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <section class="wrap" id="off-the-clock" aria-labelledby="otc-h">
-    <h2 id="otc-h">Off the clock</h2>
-    <ul class="otc">
-      <li class="w"><b>Formula&nbsp;1</b>Strategy calls and tyre degradation are just optimisation problems with better sound effects.</li>
-      <li class="c"><b>Science fiction</b>Ideally the kind where the physics mostly holds up.</li>
-      <li class="w"><b>Drone flying</b>I fly drones in my spare time.</li>
-      <li class="c"><b>Flute</b>I play the flute.</li>
-      <li class="w"><b>Running</b>I ran cross country and still run regularly.</li>
-      <li class="c"><b>Teaching</b>I started a free summer Python camp for elementary and middle schoolers, and tutor AP Physics and AP CS.</li>
-    </ul>
-  </section>
+      <section class="wrap contact" id="contact" aria-labelledby="contact-h">
+        <h2 id="contact-h">Contact</h2>
+        <p class="big">
+          If you're working on scientific software, or anything that needs a fast model, I'd like to hear
+          about it.
+        </p>
+        <ul>
+          <li><a href="mailto:rgarg@rishabhgarg.dev">rgarg@rishabhgarg.dev</a></li>
+          <li><a href="https://github.com/rgphys">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/rishabh-garg-34a5a51b7/">LinkedIn</a></li>
+          <li><a href="static/Resume.pdf">CV (PDF)</a></li>
+        </ul>
+      </section>
+    </main>
 
-  <section class="wrap contact" id="contact" aria-labelledby="contact-h">
-    <h2 id="contact-h">Contact</h2>
-    <p class="big">If you're working on scientific software, or anything that needs a fast model, I'd like to hear about it.</p>
-    <ul>
-      <li><a href="mailto:rgarg@rishabhgarg.dev">rgarg@rishabhgarg.dev</a></li>
-      <li><a href="https://github.com/rgphys">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/rishabh-garg-34a5a51b7/">LinkedIn</a></li>
-      <li><a href="static/Resume.pdf">CV (PDF)</a></li>
-    </ul>
-  </section>
-</main>
+    <footer class="wrap">© 2026 Rishabh Garg<a href="#top">Back to top ↑</a></footer>
 
-<footer class="wrap">© 2026 Rishabh Garg</footer>
+    <script>
+      /* ── Copy BibTeX (the <details> below each entry is the no-JS fallback) ── */
+      document.querySelectorAll("[data-bibtex-for]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const src = document.getElementById(btn.dataset.bibtexFor);
+          const label = btn.textContent;
+          try {
+            await navigator.clipboard.writeText(src.textContent.trim());
+            btn.textContent = "Copied";
+          } catch {
+            src.closest("details").open = true;
+            btn.textContent = "Select it below";
+          }
+          setTimeout(() => {
+            btn.textContent = label;
+          }, 2000);
+        });
+      });
+    </script>
 
-<script>
-/* ── Ripple tank: the 2D wave equation on a grid, name letters as walls ───
-   Leapfrog finite differences: u_next = 2u - u_prev + c²∇²u, with a sponge
-   layer at the edges so waves leave the frame instead of ringing forever. */
-(function () {
-  const canvas = document.getElementById('tank');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const hero = canvas.parentElement;
-  const space = document.getElementById('name-space');
-  const toggle = document.getElementById('tank-toggle');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const BG = [13, 20, 32], WARM = [255, 154, 31], COOL = [61, 139, 255];
-  const C2 = 0.16, DAMP = 0.9982;
-  let W, H, dpr, cols, rows, cell, u, up, wall, sponge, img, off, offCtx, layout;
-  let playing = !reduce, visible = true, raf = null, lastPoke = -1e9, lastDrop = 0;
-  const nameEl = document.getElementById('hero-name');
-
-  function nameLayout(w) {
-    const content = Math.min(w, 1120);
-    const left = Math.max(w < 760 ? 20 : 32, (w - 1120) / 2 + 32);
-    const size = Math.max(64, Math.min(w * 0.135, 168));
-    const top = (w < 760 ? 150 : 110);
-    return { left, size, top, l1: top + size * 0.82, l2: top + size * 1.7, indent: size * 0.55, h: size * 1.95 };
-  }
-  function drawName(c, k) {
-    const L = layout;
-    c.textBaseline = 'alphabetic';
-    c.font = `400 ${L.size * k}px Spectral, Georgia, serif`;
-    c.fillText('Rishabh', L.left * k, L.l1 * k);
-    c.font = `italic 400 ${L.size * k}px Spectral, Georgia, serif`;
-    c.fillText('Garg', (L.left + L.indent) * k, L.l2 * k);
-  }
-
-  // The visible name is real DOM text (selectable, searchable); the canvas
-  // only uses the same glyphs as a wall mask. Align the spans' baselines
-  // to the canvas baselines using the font's own ascent.
-  function placeName() {
-    const mc = document.createElement('canvas').getContext('2d');
-    const L = layout, hr = hero.getBoundingClientRect(), sr = space.getBoundingClientRect();
-    const spaceTop = sr.top - hr.top, left = sr.left - hr.left;
-    [['n1', '400', L.left, L.l1], ['n2', 'italic 400', L.left + L.indent, L.l2]].forEach(([cls, f, x, base]) => {
-      const el = nameEl.querySelector('.' + cls);
-      mc.font = `${f} ${L.size}px Spectral, Georgia, serif`;
-      const m = mc.measureText(el.textContent);
-      const asc = m.fontBoundingBoxAscent || L.size * 0.9, desc = m.fontBoundingBoxDescent || L.size * 0.25;
-      el.style.fontSize = L.size + 'px';
-      el.style.lineHeight = (asc + desc) + 'px';
-      el.style.left = (x - left) + 'px';
-      el.style.top = (base - asc - spaceTop) + 'px';
-      el.style.visibility = 'visible';
-    });
-  }
-
-  function setup() {
-    W = hero.clientWidth; H = hero.clientHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    layout = nameLayout(W);
-    space.style.setProperty('--name-h', (layout.top + layout.h - 70) + 'px');
-    placeName();
-    H = hero.clientHeight; canvas.height = Math.round(H * dpr);
-    cell = W < 760 ? 3 : 4;
-    cols = Math.ceil(W / cell); rows = Math.ceil(H / cell);
-    u = new Float32Array(cols * rows); up = new Float32Array(cols * rows);
-    wall = new Uint8Array(cols * rows); sponge = new Float32Array(cols * rows);
-    const S = 14;
-    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-      const d = Math.min(x, y, cols - 1 - x, rows - 1 - y);
-      sponge[y * cols + x] = d >= S ? DAMP : DAMP * (0.86 + 0.14 * d / S);
-    }
-    off = document.createElement('canvas'); off.width = cols; off.height = rows;
-    offCtx = off.getContext('2d');
-    // wall mask, rasterised at grid resolution with the same layout
-    const m = document.createElement('canvas'); m.width = cols; m.height = rows;
-    const mc = m.getContext('2d'); mc.fillStyle = '#fff'; drawName(mc, 1 / cell);
-    const md = mc.getImageData(0, 0, cols, rows).data;
-    for (let i = 0; i < cols * rows; i++) wall[i] = md[i * 4 + 3] > 90 ? 1 : 0;
-    img = offCtx.createImageData(cols, rows);
-    for (let i = 0; i < 4; i++) drop(Math.random() * cols, Math.random() * rows, 1.2, 1.6);
-    for (let i = 0; i < 90; i++) step();
-    render();
-  }
-
-  function drop(cx, cy, amp, r = 1.6) {
-    const R = Math.ceil(r * 3);
-    for (let y = Math.max(1, cy - R | 0); y < Math.min(rows - 1, cy + R); y++)
-      for (let x = Math.max(1, cx - R | 0); x < Math.min(cols - 1, cx + R); x++) {
-        const i = y * cols + x; if (wall[i]) continue;
-        u[i] += amp * Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * r * r));
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://rishabhgarg.dev/#person",
+            "name": "Rishabh Garg",
+            "url": "https://rishabhgarg.dev",
+            "image": "https://rishabhgarg.dev/static/portrait.jpg",
+            "jobTitle": "Undergraduate researcher",
+            "affiliation": {
+              "@type": "CollegeOrUniversity",
+              "name": "California Institute of Technology",
+              "url": "https://caltech.edu"
+            },
+            "alumniOf": { "@type": "HighSchool", "name": "Portola High School" },
+            "knowsAbout": [
+              "Physics",
+              "Astrophysics",
+              "Exoplanets",
+              "Exomoons",
+              "Radiative Transfer",
+              "Monte Carlo Methods",
+              "Scientific Computing",
+              "Particle Physics",
+              "Network Analysis",
+              "Python"
+            ],
+            "sameAs": ["https://github.com/rgphys", "https://www.linkedin.com/in/rishabh-garg-34a5a51b7/"],
+            "email": "rgarg@rishabhgarg.dev",
+            "description": "Physics and applied mathematics student at Caltech working on numerical simulation and inverse problems."
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "@id": "https://doi.org/10.1109/URTC68753.2025.11533052",
+            "headline": "Measuring the Complexity of Sub-Policies in Online Terms of Service Networks",
+            "datePublished": "2025-10-10",
+            "publisher": { "@type": "Organization", "name": "IEEE" },
+            "author": [
+              { "@id": "https://rishabhgarg.dev/#person" },
+              { "@type": "Person", "name": "Ziheng Huang" },
+              { "@type": "Person", "name": "Hari Sundaram" }
+            ]
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "@id": "https://doi.org/10.1093/mnras/staf1526",
+            "headline": "Volcanic satellites tidally venting Na, K, and SO2 in optical and infrared light",
+            "datePublished": "2025-09-25",
+            "isPartOf": {
+              "@type": "Periodical",
+              "name": "Monthly Notices of the Royal Astronomical Society",
+              "issn": "1365-2966"
+            },
+            "volumeNumber": "546",
+            "author": [
+              { "@type": "Person", "name": "Apurva V. Oza" },
+              { "@id": "https://rishabhgarg.dev/#person" }
+            ]
+          }
+        ]
       }
-  }
-
-  function step() {
-    const n = new Float32Array(cols * rows);
-    for (let y = 1; y < rows - 1; y++) {
-      let i = y * cols + 1;
-      for (let x = 1; x < cols - 1; x++, i++) {
-        if (wall[i]) continue;
-        const lap = u[i - 1] + u[i + 1] + u[i - cols] + u[i + cols] - 4 * u[i];
-        n[i] = (2 * u[i] - up[i] + C2 * lap) * sponge[i];
-      }
-    }
-    up = u; u = n;
-  }
-
-  function render() {
-    const d = img.data;
-    for (let i = 0; i < cols * rows; i++) {
-      let v = u[i];
-      v = Math.max(-1, Math.min(1, v * 1.5));
-      const t = 0.95 * Math.abs(v) ** 0.9, C = v > 0 ? WARM : COOL, j = i * 4;
-      d[j] = BG[0] + (C[0] - BG[0]) * t;
-      d[j + 1] = BG[1] + (C[1] - BG[1]) * t;
-      d[j + 2] = BG[2] + (C[2] - BG[2]) * t;
-      d[j + 3] = 255;
-    }
-    offCtx.putImageData(img, 0, 0);
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.imageSmoothingEnabled = true;
-    ctx.drawImage(off, 0, 0, cols * cell * dpr, rows * cell * dpr);
-  }
-
-  function frame(t) {
-    raf = null;
-    if (!playing || !visible || document.hidden) return;
-    if (t - lastPoke > 2500 && t - lastDrop > 1600) {
-      lastDrop = t;
-      drop(8 + Math.random() * (cols - 16), 8 + Math.random() * (rows - 16), 1.3 + 0.8 * Math.random());
-    }
-    step();
-    render();
-    raf = requestAnimationFrame(frame);
-  }
-  // Paused means frozen: no stepping, no ambient drops, no pointer ripples.
-  function kick() { if (playing && raf === null && visible && !document.hidden) raf = requestAnimationFrame(frame); }
-
-  function gridPos(e) {
-    const r = canvas.getBoundingClientRect();
-    return [(e.clientX - r.left) / cell, (e.clientY - r.top) / cell];
-  }
-  let lastMove = 0;
-  hero.addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch') return;
-    const now = performance.now(); if (now - lastMove < 40) return; lastMove = now;
-    if (!playing) return;
-    const [x, y] = gridPos(e); lastPoke = now; drop(x, y, 0.22, 1.4);
-  });
-  hero.addEventListener('pointerdown', e => {
-    if (e.target !== canvas || !playing) return;
-    const [x, y] = gridPos(e); lastPoke = performance.now(); drop(x, y, 2.4, 1.9);
-  });
-
-  function setPlaying(v) {
-    playing = v; toggle.textContent = v ? 'Pause' : 'Play';
-    toggle.setAttribute('aria-label', (v ? 'Pause' : 'Play') + ' the background animation');
-    if (!v && raf !== null) { cancelAnimationFrame(raf); raf = null; }
-    kick();
-  }
-  toggle.addEventListener('click', () => setPlaying(!playing));
-
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; kick(); }).observe(hero);
-  document.addEventListener('visibilitychange', kick);
-  let rt; let lastW = 0;
-  window.addEventListener('resize', () => {
-    clearTimeout(rt);
-    rt = setTimeout(() => { if (hero.clientWidth !== lastW) { lastW = hero.clientWidth; setup(); } }, 200);
-  });
-
-  const start = () => { lastW = hero.clientWidth; setup(); setPlaying(playing); };
-  const fonts = document.fonts ? Promise.race([
-    Promise.all([document.fonts.load('400 100px Spectral'), document.fonts.load('italic 400 100px Spectral')]),
-    new Promise(r => setTimeout(r, 1500))]) : Promise.resolve();
-  fonts.then(start, start);
-})();
-
-/* ── Copy BibTeX (the <details> below each entry is the no-JS fallback) ── */
-document.querySelectorAll('[data-bibtex-for]').forEach(btn => {
-  btn.addEventListener('click', async () => {
-    const src = document.getElementById(btn.dataset.bibtexFor);
-    const label = btn.textContent;
-    try { await navigator.clipboard.writeText(src.textContent.trim()); btn.textContent = 'Copied'; }
-    catch { src.closest('details').open = true; btn.textContent = 'Select it below'; }
-    setTimeout(() => { btn.textContent = label; }, 2000);
-  });
-});
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": "https://rishabhgarg.dev/#person",
-      "name": "Rishabh Garg",
-      "url": "https://rishabhgarg.dev",
-      "image": "https://rishabhgarg.dev/static/portrait.jpg",
-      "jobTitle": "Undergraduate researcher",
-      "affiliation": { "@type": "CollegeOrUniversity", "name": "California Institute of Technology", "url": "https://caltech.edu" },
-      "alumniOf": { "@type": "HighSchool", "name": "Portola High School" },
-      "knowsAbout": ["Physics", "Astrophysics", "Exoplanets", "Exomoons", "Radiative Transfer", "Monte Carlo Methods", "Scientific Computing", "Particle Physics", "Network Analysis", "Python"],
-      "sameAs": ["https://github.com/rgphys", "https://www.linkedin.com/in/rishabh-garg-34a5a51b7/"],
-      "email": "rgarg@rishabhgarg.dev",
-      "description": "Physics and applied mathematics student at Caltech building computational models for astrophysics."
-    },
-    {
-      "@type": "ScholarlyArticle",
-      "@id": "https://doi.org/10.1109/URTC68753.2025.11533052",
-      "headline": "Measuring the Complexity of Sub-Policies in Online Terms of Service Networks",
-      "datePublished": "2025-10-10",
-      "publisher": { "@type": "Organization", "name": "IEEE" },
-      "author": [{ "@id": "https://rishabhgarg.dev/#person" }, { "@type": "Person", "name": "Ziheng Huang" }, { "@type": "Person", "name": "Hari Sundaram" }]
-    },
-    {
-      "@type": "ScholarlyArticle",
-      "@id": "https://doi.org/10.1093/mnras/staf1526",
-      "headline": "Volcanic satellites tidally venting Na, K, and SO2 in optical and infrared light",
-      "datePublished": "2025-09-25",
-      "isPartOf": { "@type": "Periodical", "name": "Monthly Notices of the Royal Astronomical Society", "issn": "1365-2966" },
-      "volumeNumber": "546",
-      "author": [{ "@type": "Person", "name": "Apurva V. Oza" }, { "@id": "https://rishabhgarg.dev/#person" }]
-    }
-  ]
-}
-</script>
-</body>
+    </script>
+  </body>
 </html>
